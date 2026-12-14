@@ -1,7 +1,7 @@
 // Local static server for dist/.
 // Usage: node scripts/serve.mjs [--port=4173] [--mock-form=success|error|slow]
 //
-// --mock-form fakes the WordPress contact endpoint so the form's loading,
+// --mock-form fakes /contact.php (the PHP mailer) so the form's loading,
 // success and error states can be tested locally. It is for local testing
 // only and is never part of the built site. Without it, the form correctly
 // reports that sending failed, because no backend exists locally.
@@ -55,7 +55,7 @@ function mockForm(req, res) {
         res.writeHead(status, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(payload));
       }, delay);
-    if (action === 'wngg_contact_init') return send(200, { success: true, data: { nonce: 'mock', token: 'mock' } }, 100);
+    if (action === 'init') return send(200, { success: true, data: { nonce: 'mock', token: 'mock' } }, 100);
     if (mock === 'error') return send(400, { success: false, data: { message: 'رسالة خطأ تجريبية من الخادم المحلي.', code: 'mock' } });
     if (mock === 'slow') return send(200, { success: true, data: { message: 'ok' } }, 6000);
     return send(200, { success: true, data: { message: 'ok' } });
@@ -64,7 +64,7 @@ function mockForm(req, res) {
 
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
-  if (url.pathname === '/wp-admin/admin-ajax.php') {
+  if (url.pathname === '/contact.php') {
     if (mock && req.method === 'POST') return mockForm(req, res);
     res.writeHead(404, { 'Content-Type': 'text/plain' });
     return res.end('No contact backend in local preview.');

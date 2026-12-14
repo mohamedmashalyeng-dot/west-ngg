@@ -13,7 +13,7 @@ import { investment } from '../src/pages/investment.mjs';
 import { contactPage } from '../src/pages/contact.mjs';
 import { notFound, redirectPage } from '../src/pages/not-found.mjs';
 import { projects } from '../src/content/projects.mjs';
-import { redirects } from '../src/content/site.mjs';
+import { redirects, contact, contactForm } from '../src/content/site.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -56,6 +56,30 @@ async function main() {
     'User-agent: *\nAllow: /\nSitemap: https://westngg.com/sitemap.xml\n',
     'utf8',
   );
+  // Contact mailer: fill in the recipient and topic list from site.mjs.
+  const phpString = (s) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const interests = Object.fromEntries(contactForm.interests.map((o) => [o.value, o.label]));
+  const contactPhp = (await readFile(join(root, 'src', 'server', 'contact.php'), 'utf8'))
+    .replace('__MAIL_TO__', phpString(contact.email))
+    .replace('__MAIL_FROM__', phpString(contact.email))
+    .replace('__INTERESTS__', phpString(JSON.stringify(interests)));
+  await writeFile(join(dist, 'contact.php'), contactPhp, 'utf8');
+  await writeFile(
+    join(dist, '.htaccess'),
+    [
+      'ErrorDocument 404 /404.html',
+      'DirectoryIndex index.html',
+      'Options -Indexes',
+      '',
+      '# Serve the site on westngg.com (no www).',
+      'RewriteEngine On',
+      'RewriteCond %{HTTP_HOST} ^www\\.westngg\\.com$ [NC]',
+      'RewriteRule ^ https://westngg.com%{REQUEST_URI} [R=301,L]',
+      '',
+    ].join('\n'),
+    'utf8',
+  );
+
   const urls = pages.filter((p) => !p.noindex).map((p) => `  <url><loc>https://westngg.com${encodeURI(p.path)}</loc></url>`);
   await writeFile(
     join(dist, 'sitemap.xml'),
