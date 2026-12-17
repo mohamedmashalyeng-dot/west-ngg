@@ -239,6 +239,7 @@ export function enquiryForm({ heading = 'أرسل استفسارك', headingId =
         <span>أوافق على أن يتواصل معي فريق WEST NGG بخصوص هذا الاستفسار. <span class="req" aria-hidden="true">*</span></span>
       </label>
       <p class="field-error" id="f-consent-error" hidden></p>
+      <p class="field-hint consent-note">نتعامل مع بياناتك وفق <a href="${href(routes.privacy)}">سياسة الخصوصية</a>.</p>
     </div>
     <div class="form-actions">
       <button class="btn btn-dark btn-submit" type="submit" disabled>

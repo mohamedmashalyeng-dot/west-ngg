@@ -11,6 +11,7 @@ import { about } from '../src/pages/about.mjs';
 import { projectsIndex, mallPage, westenPage, previousPage } from '../src/pages/projects.mjs';
 import { investment, topicPage } from '../src/pages/investment.mjs';
 import { contactPage } from '../src/pages/contact.mjs';
+import { privacyPage } from '../src/pages/privacy.mjs';
 import { notFound, redirectPage } from '../src/pages/not-found.mjs';
 import { faqTopics } from '../src/content/investment.mjs';
 import { redirects } from '../src/content/site.mjs';
@@ -61,7 +62,7 @@ async function main() {
 
   const pages = [
     home(), about(), projectsIndex(), mallPage(), westenPage(), previousPage(),
-    investment(), ...faqTopics.map(topicPage), contactPage(), notFound(),
+    investment(), ...faqTopics.map(topicPage), contactPage(), privacyPage(), notFound(),
   ];
   for (const p of pages) {
     await write(p.path, page({ ...p, body: String(p.body), assetVersion }));

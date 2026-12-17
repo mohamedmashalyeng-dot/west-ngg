@@ -861,6 +861,17 @@ html.menu-open { overflow: hidden; }
 .not-found h1 { font-size: clamp(32px, 2vw + 22px, 46px); }
 .not-found .btn-row { margin-top: 26px; }
 
+/* ---------- Legal (privacy policy) ---------- */
+.legal { max-width: 76ch; }
+.legal__item + .legal__item { margin-top: clamp(26px, 2.6vw, 36px); padding-top: clamp(26px, 2.6vw, 36px); border-top: 1px solid var(--rule); }
+.legal h2 { font-size: clamp(21px, 0.6vw + 18px, 26px); }
+.legal h2 + p { margin-top: 10px; color: var(--ink-2); }
+.legal a { color: var(--navy-800); font-weight: 700; }
+.legal a:hover { color: var(--gold-700); }
+.legal__back { margin-top: clamp(32px, 3.4vw, 48px); }
+.consent-note { display: block; margin-top: 8px; margin-inline-start: 30px; }
+.consent-note a { color: var(--navy-800); font-weight: 700; }
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--navy-950); padding-top: clamp(36px, 4vw, 56px); }
 .site-footer__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 2.5fr) minmax(0, 3.5fr); gap: 36px 40px; }
@@ -877,7 +888,7 @@ html.menu-open { overflow: hidden; }
   display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
   margin-top: 32px; padding-block: 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px;
 }
-.site-footer__bottom a { color: #e6ebf2; }
+.site-footer__bottom a { color: #e6ebf2; white-space: nowrap; }
 
 /* Desktop: small circle kept in the page margin. Phones/tablets use .mobile-bar. */
 .float-wa {

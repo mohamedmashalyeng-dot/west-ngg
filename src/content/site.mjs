@@ -36,6 +36,7 @@ export const routes = {
   previous: '/أعمالنا-السابقة/',
   investment: '/الأسئلة-والاستثمار/',
   contact: '/تواصل-معنا/',
+  privacy: '/privacy-policy/',
 };
 
 // Old links; the build writes small redirect pages for them.

@@ -154,7 +154,7 @@ function footer() {
     </div>
   </div>
   <div class="container site-footer__bottom">
-    <p>جميع الحقوق محفوظة ${ltr(`© ${year} ${site.name}`)}</p>
+    <p>جميع الحقوق محفوظة ${ltr(`© ${year} ${site.name}`)} · <a href="${href(routes.privacy)}">سياسة الخصوصية</a></p>
     <p>تصميم وتطوير <a href="${site.credit.url}" target="_blank" rel="noopener" lang="en">${site.credit.label}</a></p>
   </div>
 </footer>

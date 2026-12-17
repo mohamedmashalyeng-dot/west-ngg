@@ -21,7 +21,8 @@ src/content/      All text and facts (edit these to change copy)
   company.mjs     Stats, founder, story, companies, principles, vision/mission/values
   projects.mjs    Meeting Point Mall, WESTEN, previous works, areas, projects menu
   investment.mjs  FAQ topics (one page each) and project examples
-src/pages/        One builder per page type (home, about, projects, project, investment, contact, 404)
+  privacy.mjs     Privacy policy sections
+src/pages/        One builder per page type (home, about, projects, project, investment, contact, privacy, 404)
 src/components/   Shared pieces: layout (head/header/footer), UI blocks, page sections, icons
 src/assets/       main.css, main.js, images (WebP photos + brand PNGs + manifest.json)
 scripts/          build, serve, check, optimize_image.py
@@ -56,6 +57,7 @@ This writes WebP copies to `src/assets/img/photos/` and registers `karma-7` in `
 | `/الأسئلة-والاستثمار/` | FAQ & investment: six topics |
 | `/الأسئلة-والاستثمار/<topic>/` | One page per FAQ topic (accordion) |
 | `/تواصل-معنا/` | Contact |
+| `/privacy-policy/` | سياسة الخصوصية (privacy policy), linked from the footer and the contact form |
 
 The old project pages `/الكرمة/`, `/grand-hights/` and `/جازل/` redirect to their card on `/أعمالنا-السابقة/` (the card opens automatically). `/about/`, `/investment-faq/` and `/projects/meeting-point-mall/` also redirect.
 
