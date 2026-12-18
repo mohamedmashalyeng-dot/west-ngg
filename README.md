@@ -65,11 +65,14 @@ Map embeds use Google Maps search queries set in `projects.mjs` (`mapQuery`, `ma
 
 ## Contact form
 
-The form reuses the existing WordPress plugin endpoint: `POST /wp-admin/admin-ajax.php` with `action=wngg_contact_init` (returns `nonce` and `token`), then `action=wngg_contact_send` with `full_name`, `phone`, `email`, `interest`, `message`, `consent`, the `website` honeypot, `nonce` and `token`. The field names and rules match the live form.
+`src/server/contact.php` is the form's backend. The build copies it to `dist/contact.php` and fills in the recipient (`contact.email`) and the topic list (`contactForm.interests`) from `site.mjs`. It needs PHP 7.4+ and PHP `mail()`. No database and no extensions are required.
 
-- The script only posts to the **same origin**. On westngg.com it works while WordPress (and that plugin) still answers `/wp-admin/admin-ajax.php`.
-- A success message appears **only** after the server returns `success: true`. In local preview there is no backend, so the form correctly shows an error.
-- Project pages link to `/تواصل-معنا/?project=<slug>`, which pre-selects the topic and pre-fills the message with that project's name.
+The protocol: `POST /contact.php` with `action=init` returns `nonce` and `token`. Then `action=send` sends `full_name`, `phone`, `email`, `interest`, `message`, `consent`, the `website` honeypot, `nonce` and `token`. Each valid enquiry is emailed to info@westngg.com, with the visitor's email as Reply-To.
+
+- **Spam protection:** the endpoint answers same-origin requests only. Tokens are HMAC-signed and rejected if younger than 2 seconds or older than 2 hours. A filled honeypot is silently accepted and dropped. Each IP may send 5 messages per 10 minutes.
+- **Private folder:** on first use the script creates `.westngg-contact/` one level above the site folder (outside `public_html` on Hostinger). It holds the signing key and the rate-limit counters. Deleting the folder is safe: the key is regenerated, and open forms simply fetch a new token.
+- **Success message:** it appears **only** after the server returns `success: true`. In local preview there is no PHP, so the form correctly shows an error. Use `--mock-form` to test the form's states.
+- **Project pre-fill:** project pages link to `/تواصل-معنا/?project=<slug>`, which pre-selects the topic and pre-fills the message with that project's name.
 
 ## Deploying
 
@@ -77,13 +80,13 @@ The form reuses the existing WordPress plugin endpoint: `POST /wp-admin/admin-aj
 
 `.github/workflows/pages.yml` builds the site on every push to `main` and publishes it to `https://mohamedmashalyeng-dot.github.io/west-ngg/`. One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-The preview build runs with `BASE=/west-ngg`, which prefixes every internal link, marks all pages `noindex` and blocks crawlers in `robots.txt`. The contact form cannot send from the preview (its endpoint lives on westngg.com), so it shows the phone/WhatsApp fallback instead. To test a preview build locally: `BASE=/west-ngg node scripts/build.mjs`.
+The preview build runs with `BASE=/west-ngg`, which prefixes every internal link, marks all pages `noindex` and blocks crawlers in `robots.txt`. GitHub Pages cannot run PHP, so the preview build leaves the contact form without an endpoint and it shows the phone/WhatsApp fallback instead. To test a preview build locally: `BASE=/west-ngg node scripts/build.mjs`.
 
 ### Production (westngg.com)
 
-`dist/` (built without `BASE`) is a self-contained static site. Options:
+The site runs on Hostinger. WordPress was moved to old.westngg.com. Build `dist/` without `BASE`:
 
-1. Serve `dist/` as the public site on westngg.com and keep WordPress running for `/wp-admin/` (the contact endpoint). The web server must serve the static files first and pass only `/wp-admin/` and `/wp-json/` to WordPress.
-2. Or rebuild these templates as a WordPress theme, using `dist/` as the reference markup and `main.css`/`main.js` as-is.
+1. Run `npm run build` and `npm run check`.
+2. Upload **the contents** of `dist/` into `public_html` of westngg.com. Include `.htaccess` and `contact.php`.
 
-The Arabic folder names in `dist/` must be uploaded as UTF-8 (standard on Linux hosting such as Hostinger).
+`.htaccess` serves `404.html` for missing pages and redirects `www.` to the bare domain. The Arabic folder names in `dist/` must be uploaded as UTF-8 (standard on Linux hosting such as Hostinger). If you zip on Windows, the archive must use `/` in its paths.

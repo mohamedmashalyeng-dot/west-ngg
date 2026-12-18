@@ -57,12 +57,13 @@ export const nav = [
   { key: 'contact', label: 'تواصل معنا', href: routes.contact },
 ];
 
-// The existing WordPress contact plugin (admin-ajax actions wngg_contact_init /
-// wngg_contact_send). It only answers same-origin requests on westngg.com.
+// The contact endpoint is src/server/contact.php, built to /contact.php. It emails each
+// enquiry to contact.email and only answers same-origin requests. Preview builds (BASE set,
+// e.g. GitHub Pages) cannot run PHP, so they get no endpoint and show the phone fallback.
 export const contactForm = {
-  endpoint: '/wp-admin/admin-ajax.php',
-  initAction: 'wngg_contact_init',
-  sendAction: 'wngg_contact_send',
+  endpoint: process.env.BASE ? '' : '/contact.php',
+  initAction: 'init',
+  sendAction: 'send',
   interests: [
     { value: 'general', label: 'استفسار عام' },
     { value: 'projects', label: 'تفاصيل المشروعات' },

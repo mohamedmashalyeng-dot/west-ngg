@@ -241,7 +241,7 @@
     each(zones, function (z) { observer.observe(z); });
   }
 
-  /* ---------- Enquiry form (existing WordPress endpoint) ---------- */
+  /* ---------- Enquiry form (/contact.php) ---------- */
   function initEnquiryForm() {
     var form = document.getElementById('enquiry-form');
     var configNode = document.getElementById('enquiry-config');
@@ -262,7 +262,7 @@
     var initPromise = null;
 
     var endpoint = null;
-    try {
+    if (config.endpoint) try {
       var url = new URL(config.endpoint, window.location.href);
       if (url.origin === window.location.origin) endpoint = url.href;
     } catch (e) { endpoint = null; }
