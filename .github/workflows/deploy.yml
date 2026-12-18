@@ -1,0 +1,82 @@
+# Builds the production site and deploys it to westngg.com on Hostinger.
+# public_html also holds the old.westngg.com (old/) and new.westngg.com (new/)
+# subdomain folders and Hostinger's .private/: the sync never touches them.
+name: Deploy to westngg.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+env:
+  TARGET: domains/westngg.com/public_html
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://westngg.com/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build and check
+        run: |
+          npm run build
+          npm run check
+          test -f dist/index.html && test -f dist/contact.php && test -f dist/.htaccess
+
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host hostinger
+            HostName $SSH_HOST
+            Port $SSH_PORT
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+
+      - name: Back up the live site
+        run: |
+          ssh hostinger "set -e
+            mkdir -p ~/backups/github-deploys
+            cd ~/$TARGET
+            tar -czf ~/backups/github-deploys/site-\$(date +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}.tgz \
+              --exclude=./old --exclude=./new --exclude=./.private .
+            ls -1t ~/backups/github-deploys/*.tgz | tail -n +11 | xargs -r rm --"
+
+      - name: Sync dist/ to public_html
+        run: |
+          rsync -a --delete --itemize-changes \
+            --exclude=/old/ --exclude=/new/ --exclude=/.private/ \
+            dist/ "hostinger:$TARGET/"
+
+      - name: Smoke test
+        run: |
+          for url in https://westngg.com/ https://westngg.com/privacy-policy/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+            echo "$code $url"
+            test "$code" = 200
+          done

@@ -84,7 +84,11 @@ The preview build runs with `BASE=/west-ngg`, which prefixes every internal link
 
 ### Production (westngg.com)
 
-The site runs on Hostinger. WordPress was moved to old.westngg.com. Build `dist/` without `BASE`:
+The site runs on Hostinger. WordPress was moved to old.westngg.com.
+
+**Automatic:** `.github/workflows/deploy.yml` deploys every push to `main` (or a manual run from the Actions tab). It builds and checks the site, backs up the live files to `~/backups/github-deploys/` on the server (keeps the last 10), then rsyncs `dist/` into `public_html`. The sync never touches `old/` (old.westngg.com), `new/` (new.westngg.com) or `.private/`. It needs these repository secrets: `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_PRIVATE_KEY` (a deploy-only key whose public half is in the server's `~/.ssh/authorized_keys`) and `SSH_KNOWN_HOSTS` (output of `ssh-keyscan -p <port> <host>`).
+
+**Manual:** build `dist/` without `BASE`:
 
 1. Run `npm run build` and `npm run check`.
 2. Upload **the contents** of `dist/` into `public_html` of westngg.com. Include `.htaccess` and `contact.php`.
