@@ -78,26 +78,27 @@ export const mall = {
     // The mall sits directly opposite the club, so the map is centred there.
     mapQuery: 'نادي حدائق الأهرام، الجيزة',
   },
-  // Renders from the project's promo film. The first one is shown large.
+  // Renders from the project's promo film, ordered like a visit: street, entrance,
+  // plaza, rooftops, then from above. The first one is shown large.
   gallery: [
+    { image: 'mpm-street', caption: 'المول من الشارع وقت الغروب', alt: 'تصور معماري لمبنيي ميتنج بوينت مول من مستوى الشارع وقت الغروب' },
     { image: 'mpm-front-dusk', caption: 'الواجهة الرئيسية والمدخل', alt: 'تصور معماري للواجهة الرئيسية لميتنج بوينت مول ومدخله وقت الغروب' },
-    { image: 'mpm-street', caption: 'المول من الشارع', alt: 'تصور معماري لمبنيي ميتنج بوينت مول من مستوى الشارع' },
-    { image: 'mpm-front-aerial', caption: 'الواجهة والبلازا من أعلى', alt: 'تصور علوي لواجهة ميتنج بوينت مول والبلازا بين المبنيين' },
+    { image: 'mpm-tower', caption: 'برج المدخل ولافتة Meeting Point', alt: 'تصور للافتة Meeting Point المضاءة أعلى برج المدخل' },
     { image: 'mpm-plaza-above', caption: 'البلازا بين المبنيين', alt: 'تصور للبلازا الداخلية بالنوافير وجلسات الكافيهات بين واجهات الوحدات' },
-    { image: 'mpm-plaza-walk', caption: 'ممشى البلازا', alt: 'تصور لممشى البلازا بين واجهات المحلات على مستوى الأرض' },
-    { image: 'mpm-shops', caption: 'واجهات المحلات وجلسات الكافيهات', alt: 'تصور لواجهات المحلات التجارية والجلسات الخارجية في الدور الأرضي' },
-    { image: 'mpm-tower', caption: 'برج Meeting Point', alt: 'تصور لبرج المدخل المضاء باسم Meeting Point' },
+    { image: 'mpm-plaza-walk', caption: 'ممشى البلازا على مستوى الأرض', alt: 'تصور لممشى البلازا بين واجهات المحلات على مستوى الأرض' },
     { image: 'mpm-rooftops', caption: 'جلسات الأسطح', alt: 'تصور للجلسات المفتوحة على أسطح مبنيي المول' },
-    { image: 'mpm-aerial', caption: 'منظر جوي للمشروع', alt: 'تصور جوي لميتنج بوينت مول والمباني المحيطة' },
+    { image: 'mpm-corner-aerial', caption: 'المبنيان والبلازا من زاوية علوية', alt: 'تصور جوي مائل لمبنيي ميتنج بوينت مول والبلازا وجلسات الأسطح' },
+    { image: 'mpm-plaza-axis', caption: 'محور البلازا من أعلى', alt: 'تصور علوي لمحور البلازا بين المبنيين وجلسات الأسطح والمساحات الخضراء المحيطة' },
+    { image: 'mpm-aerial', caption: 'المشروع ومحيطه من الجو', alt: 'تصور جوي لميتنج بوينت مول والمباني المحيطة' },
   ],
   // Latest photos from the site (monthly update, late November 2026).
   site: {
     title: 'من موقع التنفيذ',
     date: 'نوفمبر 2026',
     photos: [
-      { image: 'mpm-site-facade', caption: 'تشطيب الواجهات الخارجية', alt: 'واجهة ميتنج بوينت مول أثناء تشطيب الكسوة الخارجية' },
-      { image: 'mpm-site-scaffold', caption: 'أعمال المحارة على الواجهة', alt: 'سقالات أعمال المحارة على واجهة ميتنج بوينت مول' },
-      { image: 'mpm-site-corridors', caption: 'أعمال الأرضيات في ممرات الأدوار', alt: 'عمال يركبون أرضيات ممرات الأدوار العليا في ميتنج بوينت مول' },
+      { image: 'mpm-site-wide', caption: 'تقدّم تشطيب الواجهات بطول المبنى', alt: 'ميتنج بوينت مول وقت الغروب، الكسوة الخارجية مكتملة في جزء من الواجهات والأعمال مستمرة في الباقي' },
+      { image: 'mpm-site-day', caption: 'الكسوة الخارجية بعد التشطيب', alt: 'ركن ميتنج بوينت مول بعد تشطيب الكسوة الخارجية وعلى سطحه أعلام مصر والمشروع' },
+      { image: 'mpm-site-night', caption: 'إضاءة الواجهة ليلًا', alt: 'واجهة ميتنج بوينت مول ليلًا مع تشغيل خطوط الإضاءة الرأسية' },
       { image: 'mpm-site-granite', caption: 'أرضيات الجرانيت في الممرات', alt: 'أرضيات جرانيت مركبة في أحد ممرات ميتنج بوينت مول' },
     ],
   },
