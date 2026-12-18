@@ -174,5 +174,109 @@
  "brand/meeting-point-logo": {
   "w": 520,
   "h": 119
+ },
+ "mpm-front-dusk": {
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "1600": "mpm-front-dusk-1600.webp",
+   "800": "mpm-front-dusk-800.webp"
+  }
+ },
+ "mpm-street": {
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "1600": "mpm-street-1600.webp",
+   "800": "mpm-street-800.webp"
+  }
+ },
+ "mpm-front-aerial": {
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "1600": "mpm-front-aerial-1600.webp",
+   "800": "mpm-front-aerial-800.webp"
+  }
+ },
+ "mpm-plaza-above": {
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "1600": "mpm-plaza-above-1600.webp",
+   "800": "mpm-plaza-above-800.webp"
+  }
+ },
+ "mpm-plaza-walk": {
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "1600": "mpm-plaza-walk-1600.webp",
+   "800": "mpm-plaza-walk-800.webp"
+  }
+ },
+ "mpm-shops": {
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "1600": "mpm-shops-1600.webp",
+   "800": "mpm-shops-800.webp"
+  }
+ },
+ "mpm-tower": {
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "1600": "mpm-tower-1600.webp",
+   "800": "mpm-tower-800.webp"
+  }
+ },
+ "mpm-rooftops": {
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "1600": "mpm-rooftops-1600.webp",
+   "800": "mpm-rooftops-800.webp"
+  }
+ },
+ "mpm-aerial": {
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "1600": "mpm-aerial-1600.webp",
+   "800": "mpm-aerial-800.webp"
+  }
+ },
+ "mpm-site-facade": {
+  "w": 1600,
+  "h": 1200,
+  "files": {
+   "1200": "mpm-site-facade-1200.webp",
+   "640": "mpm-site-facade-640.webp"
+  }
+ },
+ "mpm-site-scaffold": {
+  "w": 1600,
+  "h": 1200,
+  "files": {
+   "1200": "mpm-site-scaffold-1200.webp",
+   "640": "mpm-site-scaffold-640.webp"
+  }
+ },
+ "mpm-site-corridors": {
+  "w": 1600,
+  "h": 1200,
+  "files": {
+   "1200": "mpm-site-corridors-1200.webp",
+   "640": "mpm-site-corridors-640.webp"
+  }
+ },
+ "mpm-site-granite": {
+  "w": 1200,
+  "h": 1600,
+  "files": {
+   "1200": "mpm-site-granite-1200.webp",
+   "640": "mpm-site-granite-640.webp"
+  }
  }
 }

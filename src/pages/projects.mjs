@@ -188,6 +188,20 @@ export function mallPage() {
     </div>
   </section>
 
+  <section class="section section--mist" id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      ${sectionHead({ eyebrow: 'معرض الصور', title: `${p.name} من التصور إلى التنفيذ`, lead: 'اضغط على أي صورة لعرضها بحجم أكبر.', id: 'gallery-title' })}
+      <h3 class="gallery-subhead">التصميم المعماري <span>صور تعبيرية</span></h3>
+      <div class="gallery gallery--6">
+        ${p.gallery.map((g) => galleryItem(g, p.slug, { sizes: '(min-width: 900px) 33vw, 50vw' }))}
+      </div>
+      <h3 class="gallery-subhead">${p.site.title} <span>${p.site.date}</span></h3>
+      <div class="gallery gallery--4">
+        ${p.site.photos.map((g) => galleryItem(g, `${p.slug}-site`, { sizes: '(min-width: 900px) 25vw, 50vw' }))}
+      </div>
+    </div>
+  </section>
+
   ${ctaBand({ title: 'عنوان نشاطك القادم في حدائق الأهرام', text: 'اسأل فريق المبيعات عن الوحدات المتاحة والمساحات المناسبة لنشاطك، من 39 إلى 900 م².', project: p })}
   ${otherProjects(p.slug)}`;
 
