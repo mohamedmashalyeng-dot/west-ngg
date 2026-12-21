@@ -36,19 +36,16 @@ function projectExample(slug) {
 
 export function investment() {
   const body = html`
-  ${pageHero({
-    crumbs: [{ label: 'الرئيسية', href: '/' }, { label: 'الأسئلة والاستثمار' }],
-    eyebrow: faqIntro.eyebrow,
-    title: faqIntro.pageTitle,
-    lead: faqIntro.text,
-    image: 'karma-3',
-    imageAlt: 'إحدى عمارات الكرمة في حدائق الأهرام',
-    aside: html`<p class="hero-count"><strong>${total}</strong> سؤالًا في <strong>${faqTopics.length}</strong> محاور</p>`,
-  })}
-
-  <section class="section section--paper" id="topics" aria-labelledby="topics-title">
+  <section class="section section--paper faq-top" id="topics" aria-labelledby="page-title">
     <div class="container">
-      ${sectionHead({ eyebrow: faqIntro.title, title: 'اختر المحور الذي يهمك', lead: 'لكل محور صفحة مستقلة فيها تعريف قصير وأسئلة يمكنك فتحها وإغلاقها.', id: 'topics-title' })}
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="eyebrow">${faqIntro.eyebrow}</p>
+          <h1 id="page-title">${faqIntro.pageTitle}</h1>
+          <p class="lead">${faqIntro.text}</p>
+          <p class="faq-top__count"><strong>${total}</strong> سؤالًا في <strong>${faqTopics.length}</strong> محاور. اختر المحور الذي يهمك.</p>
+        </div>
+      </div>
       ${topicGrid()}
     </div>
   </section>

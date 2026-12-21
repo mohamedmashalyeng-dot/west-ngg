@@ -15,8 +15,8 @@ function head({ title, description, path, assetVersion, image, noindex }) {
     name: site.name,
     alternateName: [site.groupEn, site.groupAr],
     url: site.url,
-    logo: `${site.url}/assets/img/brand/ngg-logo-ar-navy.png`,
-    telephone: '+201000101263',
+    logo: `${site.url}/assets/img/brand/west-development-logo-navy.png`,
+    telephone: contact.phoneIntl,
     email: contact.email,
     address: { '@type': 'PostalAddress', streetAddress: contact.address, addressLocality: 'الجيزة', addressCountry: 'EG' },
   };
@@ -65,19 +65,9 @@ function header(active) {
   const current = (key) => (key === active ? raw(' aria-current="page"') : '');
   const desktopItems = nav.filter((n) => n.key !== 'contact');
   return html`<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
-<div class="topbar theme-dark">
-  <div class="container topbar__inner">
-    <p class="topbar__note"><span lang="en" dir="ltr">West Development</span> · ${site.groupAr}</p>
-    <ul class="topbar__links">
-      <li><a href="${contact.mapHref}" target="_blank" rel="noopener">${icon('pin', { size: 16 })}<span>${contact.addressShort}</span></a></li>
-      <li><a href="${contact.phoneHref}">${icon('phone', { size: 16 })}${ltr(contact.phoneDisplay)}</a></li>
-      <li><a href="mailto:${contact.email}">${icon('mail', { size: 16 })}${ltr(contact.email)}</a></li>
-    </ul>
-  </div>
-</div>
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a class="brand" href="/">${logo('ngg-logo-ar', 'navy', { alt: 'نبيل غبريال جروب · WEST NGG — الصفحة الرئيسية', height: 52 })}</a>
+    <a class="brand" href="/">${logo('west-development-logo', 'navy', { alt: 'WEST Development · نبيل غبريال جروب — الصفحة الرئيسية', height: 56 })}</a>
     <nav class="main-nav" aria-label="القائمة الرئيسية">
       <ul class="main-nav__list">
         ${desktopItems.map((n) =>
@@ -94,7 +84,6 @@ function header(active) {
       </ul>
     </nav>
     <div class="site-header__actions">
-      <a class="header-phone" href="${contact.phoneHref}">${icon('phone', { size: 18 })}${ltr(contact.phoneDisplay)}</a>
       <a class="btn btn-dark btn-sm header-cta" href="${href(routes.contact)}"${current('contact')}>تواصل معنا</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
         <span class="menu-toggle__open">${icon('menu', { size: 24 })}</span>
@@ -129,7 +118,7 @@ function footer() {
   return html`<footer class="site-footer theme-dark" data-footer>
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
-      ${logo('ngg-logo-ar', 'white', { alt: 'نبيل غبريال جروب', height: 64 })}
+      ${logo('west-development-logo', 'white', { alt: 'WEST Development · نبيل غبريال جروب', height: 84 })}
       <p>${site.summary}</p>
     </div>
     <nav class="site-footer__col" aria-labelledby="ft-company">
@@ -149,7 +138,6 @@ function footer() {
         <li>${icon('phone', { size: 18 })}<a href="${contact.phoneHref}">${ltr(contact.phoneDisplay)}</a></li>
         <li>${icon('whatsapp', { size: 18 })}<a href="${whatsappLink()}" target="_blank" rel="noopener">واتساب</a></li>
         <li>${icon('mail', { size: 18 })}<a href="mailto:${contact.email}">${ltr(contact.email)}</a></li>
-        <li>${icon('pin', { size: 18 })}<a href="${contact.mapHref}" target="_blank" rel="noopener">${contact.address}</a></li>
       </ul>
     </div>
   </div>
@@ -159,7 +147,7 @@ function footer() {
   </div>
 </footer>
 <a class="float-wa" href="${whatsappLink()}" target="_blank" rel="noopener" data-quick-contact>
-  ${icon('whatsapp', { size: 24 })}<span class="sr-only">راسلنا على واتساب</span>
+  ${icon('whatsapp', { size: 30 })}<span class="sr-only">راسلنا على واتساب</span>
 </a>
 <div class="mobile-bar" data-quick-contact>
   <a class="mobile-bar__btn" href="${contact.phoneHref}">${icon('phone', { size: 18 })}<span>اتصل بنا</span></a>

@@ -79,30 +79,6 @@
    "560": "karma-6-560.webp"
   }
  },
- "west-uni-render-1": {
-  "w": 1600,
-  "h": 1600,
-  "files": {
-   "1400": "west-uni-render-1-1400.webp",
-   "700": "west-uni-render-1-700.webp"
-  }
- },
- "west-uni-render-2": {
-  "w": 1600,
-  "h": 900,
-  "files": {
-   "1600": "west-uni-render-2-1600.webp",
-   "800": "west-uni-render-2-800.webp"
-  }
- },
- "west-uni-render-3": {
-  "w": 1600,
-  "h": 900,
-  "files": {
-   "1600": "west-uni-render-3-1600.webp",
-   "800": "west-uni-render-3-800.webp"
-  }
- },
  "west-uni-site-1": {
   "w": 960,
   "h": 1280,
@@ -172,7 +148,7 @@
   "h": 291
  },
  "brand/meeting-point-logo": {
-  "w": 520,
+  "w": 532,
   "h": 119
  },
  "mpm-front-dusk": {
@@ -277,6 +253,22 @@
   "files": {
    "1200": "mpm-site-night-1200.webp",
    "640": "mpm-site-night-640.webp"
+  }
+ },
+ "westen-front": {
+  "w": 1600,
+  "h": 900,
+  "files": {
+   "1600": "westen-front-1600.webp",
+   "800": "westen-front-800.webp"
+  }
+ },
+ "westen-corner": {
+  "w": 1400,
+  "h": 1400,
+  "files": {
+   "1400": "westen-corner-1400.webp",
+   "700": "westen-corner-700.webp"
   }
  }
 }

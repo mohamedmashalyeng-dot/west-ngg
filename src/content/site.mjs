@@ -12,9 +12,10 @@ export const site = {
 };
 
 export const contact = {
-  phoneDisplay: '01000101263',
-  phoneHref: 'tel:+201000101263',
-  whatsappHref: 'https://wa.me/201000101263',
+  phoneDisplay: '01094111644',
+  phoneHref: 'tel:+201094111644',
+  phoneIntl: '+201094111644',
+  whatsappHref: 'https://wa.me/201094111644',
   whatsappText: 'مرحبًا، أريد معرفة المزيد عن مشروعاتكم.',
   email: 'info@westngg.com',
   address: '122 ج، حدائق الأهرام، البوابة الأولى، الجيزة',

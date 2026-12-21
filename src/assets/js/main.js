@@ -421,53 +421,6 @@
     });
   }
 
-  /* ---------- Map explorer (WESTEN destinations) ----------
-     Without JS each place is a plain Google Maps link. */
-  function initMapExplorer() {
-    each(document.querySelectorAll('[data-map-explorer]'), function (root) {
-      var frame = root.querySelector('[data-map-frame]');
-      var label = root.querySelector('[data-map-label]');
-      var reset = root.querySelector('[data-map-reset]');
-      var places = root.querySelectorAll('.dest-place');
-      if (!frame) return;
-      var initialLabel = label ? label.innerHTML : '';
-      function embed(q) {
-        return 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=14&hl=ar&output=embed';
-      }
-      each(places, function (a) {
-        a.setAttribute('role', 'button');
-        a.setAttribute('aria-pressed', 'false');
-        a.removeAttribute('target');
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
-          each(places, function (o) { o.setAttribute('aria-pressed', String(o === a)); });
-          frame.src = embed(a.getAttribute('data-map-q'));
-          if (label) {
-            label.textContent = 'يعرض الآن: ';
-            var strong = document.createElement('strong');
-            strong.textContent = a.textContent.trim();
-            label.appendChild(strong);
-          }
-          if (reset) reset.hidden = false;
-          if (window.matchMedia('(max-width: 1080px)').matches) {
-            frame.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-          }
-        });
-        a.addEventListener('keydown', function (e) {
-          if (e.key === ' ') { e.preventDefault(); a.click(); }
-        });
-      });
-      if (reset) {
-        reset.addEventListener('click', function () {
-          each(places, function (o) { o.setAttribute('aria-pressed', 'false'); });
-          frame.src = embed(reset.getAttribute('data-map-q'));
-          if (label) label.innerHTML = initialLabel;
-          reset.hidden = true;
-        });
-      }
-    });
-  }
-
   /* ---------- "Show project details" toggles (previous works) ---------- */
   function initMore() {
     var blocks = document.querySelectorAll('[data-more]');
@@ -506,7 +459,6 @@
     initLightbox();
     initQuickContact();
     initEnquiryForm();
-    initMapExplorer();
     initMore();
     initReveal();
   }

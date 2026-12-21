@@ -10,54 +10,53 @@ import { faqIntro, faqTopics } from '../content/investment.mjs';
 
 function hero() {
   return html`<section class="hero theme-dark" aria-labelledby="hero-title">
-    <div class="hero__media">${picture('hero-west-cairo', { alt: '', eager: true, sizes: '100vw' })}</div>
+    <div class="hero__media">${picture('mpm-front-dusk', { alt: '', eager: true, sizes: '100vw' })}</div>
     <div class="container hero__inner">
-      <div class="hero__content">
-        <h1 id="hero-title">
-          <span class="hero__brand" lang="en" dir="ltr">West Development</span>
-          <span class="hero__group">نبيل غبريال جروب <span class="hero__group-en" lang="en" dir="ltr">Nabil Ghobrial Group</span></span>
-        </h1>
-        <ul class="hero-stats">
-          ${stats.map(
-            (s) => html`<li>
-              <span class="hero-stats__value">${ltr(s.value)}</span>
-              <span class="hero-stats__label">${s.ar}<span lang="en" dir="ltr">${s.en}</span></span>
-            </li>`,
-          )}
-        </ul>
-        <div class="btn-row">
-          ${button('استكشف مشاريعنا', '#projects', { variant: 'gold' })}
-          ${button('تواصل معنا', routes.contact, { variant: 'outline-light' })}
-        </div>
+      <h1 id="hero-title" class="sr-only">West Development | نبيل غبريال جروب</h1>
+      <ul class="hero-stats">
+        ${stats.map(
+          (s) => html`<li>
+            <span class="hero-stats__value">${ltr(s.value)}</span>
+            <span class="hero-stats__label">${s.ar}<span lang="en" dir="ltr">${s.en}</span></span>
+          </li>`,
+        )}
+      </ul>
+      <div class="btn-row">
+        ${button('استكشف مشاريعنا', '#projects', { variant: 'gold' })}
+        ${button('تواصل معنا', routes.contact, { variant: 'outline-light' })}
       </div>
     </div>
   </section>`;
 }
 
 function aboutSection() {
-  return html`<section class="section section--paper" id="about" aria-labelledby="about-title">
-    <div class="container about-home">
-      <div class="about-home__intro">
-        <p class="eyebrow">${aboutIntro.eyebrow}</p>
-        <h2 id="about-title">${aboutIntro.title}</h2>
-        <p class="lead">${aboutIntro.text}</p>
-        <ul class="stat-pair">
-          ${stats.map((s) => html`<li><strong>${ltr(s.value)}</strong><span>${s.ar}</span></li>`)}
-        </ul>
-        ${textLink('اقرأ قصتنا', routes.about)}
+  return html`<section class="about-home" id="about" aria-labelledby="about-title">
+    <div class="section section--paper">
+      <div class="container about-home__intro">
+        <div class="about-home__text">
+          <p class="eyebrow">${aboutIntro.eyebrow}</p>
+          <h2 id="about-title">${aboutIntro.title}</h2>
+          <p class="lead">${aboutIntro.text}</p>
+          ${textLink('اقرأ قصتنا', routes.about)}
+        </div>
+        <div class="about-home__logo">${logo('west-development-logo', 'navy', { alt: 'WEST Development', height: 150 })}</div>
       </div>
-      <article class="founder theme-dark" aria-labelledby="founder-name">
-        <div class="founder__mark">${logo('ngg-logo-ar', 'white', { alt: 'نبيل غبريال جروب', height: 74 })}</div>
-        <p class="founder__role">${founder.role}</p>
-        <h3 id="founder-name" class="founder__name">${founder.name}</h3>
-        <p class="founder__title">${founder.title}</p>
-        <div class="founder__bio">${paragraphs(founder.bio)}</div>
-        <ul class="founder__cos">
-          <li><span lang="en" dir="ltr">WEST Development</span><small>التطوير العقاري</small></li>
-          <li><span lang="en" dir="ltr">WEST Construction</span><small>البناء والتشييد</small></li>
-        </ul>
-      </article>
     </div>
+    <article class="founder theme-dark" aria-labelledby="founder-name">
+      <div class="container founder__inner">
+        <div class="founder__visual">${logo('ngg-logo-ar', 'white', { alt: 'نبيل غبريال جروب', height: 140 })}</div>
+        <div class="founder__content">
+          <p class="founder__role">${founder.role}</p>
+          <h3 id="founder-name" class="founder__name">${founder.name}</h3>
+          <p class="founder__title">${founder.title}</p>
+          <div class="founder__bio">${paragraphs(founder.bio)}</div>
+          <ul class="founder__cos" aria-label="شركات المجموعة">
+            <li>${logo('west-development-logo', 'white', { alt: 'WEST Development — التطوير العقاري', height: 72 })}</li>
+            <li><span class="wordmark" lang="en" dir="ltr" role="img" aria-label="WEST Construction — البناء والتشييد">WEST<span>Construction</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
   </section>`;
 }
 
@@ -68,7 +67,6 @@ function projectsSection() {
         eyebrow: 'مشاريعنا',
         title: 'ما نبنيه اليوم',
         id: 'projects-title',
-        action: button('كل المشاريع', routes.projects, { variant: 'outline' }),
       })}
       <div class="big-grid">${current.map((p) => bigProjectCard(p))}</div>
       <div class="areas">

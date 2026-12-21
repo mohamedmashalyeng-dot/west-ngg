@@ -4,7 +4,22 @@ import { icon } from './icons.mjs';
 import { mission, vision, values } from '../content/company.mjs';
 
 // Inner-page hero: image on the side on desktop, stacked on mobile.
-export function pageHero({ eyebrow, title, titleEn, lead, crumbs, image, imageAlt = '', imageNote, actions, aside }) {
+// With `bleed`, the image fills the whole hero behind the text instead.
+export function pageHero({ eyebrow, title, titleEn, lead, crumbs, image, imageAlt = '', imageNote, actions, aside, bleed = false }) {
+  if (bleed && image) {
+    return html`<section class="page-hero page-hero--bleed theme-dark" aria-labelledby="page-title">
+      <div class="page-hero__bg">${picture(image, { alt: imageAlt, eager: true, sizes: '100vw' })}</div>
+      <div class="container">
+        <div class="page-hero__content">
+          ${crumbs ? breadcrumbs(crumbs) : ''}
+          ${eyebrow ? html`<p class="eyebrow">${eyebrow}</p>` : ''}
+          <h1 id="page-title">${title}</h1>
+          ${lead ? html`<p class="page-hero__lead">${lead}</p>` : ''}
+          ${actions ? html`<div class="btn-row">${actions}</div>` : ''}
+        </div>
+      </div>
+    </section>`;
+  }
   return html`<section class="page-hero theme-dark" aria-labelledby="page-title">
     <div class="container page-hero__inner${image ? '' : ' page-hero__inner--text'}">
       <div class="page-hero__content">

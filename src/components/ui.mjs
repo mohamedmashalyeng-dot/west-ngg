@@ -128,8 +128,7 @@ export function bigProjectCard(p, { headingTag = 'h3' } = {}) {
     : html`<span lang="en" dir="ltr">${p.name}</span><span class="big-card__sub">${p.nameAr}</span>`;
   return html`<article class="big-card">
     <a class="big-card__media" href="${href(p.path)}" tabindex="-1" aria-hidden="true">
-      ${picture(p.cover, { alt: '', sizes: '(min-width: 900px) 50vw, 100vw' })}
-      ${p.coverNote ? html`<span class="media-note">${p.coverNote}</span>` : ''}
+      ${picture(p.cardImage || p.cover, { alt: '', sizes: '(min-width: 900px) 50vw, 100vw' })}
     </a>
     <div class="big-card__body">
       <ul class="tag-row"><li>${icon('pin', { size: 15 })}${p.area}، ${p.city}</li><li>${icon('building', { size: 15 })}${p.type}</li></ul>
@@ -162,10 +161,6 @@ export function contactChannels({ cls = '' } = {}) {
     <li><a class="channel" href="mailto:${contact.email}">
       <span class="channel__icon">${icon('mail')}</span>
       <span class="channel__text"><span class="channel__label">البريد الإلكتروني</span><span class="channel__value">${ltr(contact.email)}</span></span>
-    </a></li>
-    <li><a class="channel" href="${contact.mapHref}" target="_blank" rel="noopener">
-      <span class="channel__icon">${icon('pin')}</span>
-      <span class="channel__text"><span class="channel__label">المقر · افتح الخريطة</span><span class="channel__value">${contact.address}</span></span>
     </a></li>
   </ul>`;
 }

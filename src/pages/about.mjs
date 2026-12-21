@@ -4,8 +4,6 @@ import { pageHero, visionBand, valuesSection } from '../components/sections.mjs'
 import { routes } from '../content/site.mjs';
 import { story, origin, companies, principles } from '../content/company.mjs';
 
-const num = (i) => String(i + 1).padStart(2, '0');
-
 export function about() {
   const dev = companies.development;
   const con = companies.construction;
@@ -15,8 +13,8 @@ export function about() {
     eyebrow: story.eyebrow,
     title: story.title,
     lead: story.lead,
-    image: 'karma-5',
-    imageAlt: 'إحدى عمارات الكرمة في حدائق الأهرام',
+    image: 'hero-west-cairo',
+    bleed: true,
     actions: html`${button('تصفّح المشروعات', routes.projects, { variant: 'gold', iconName: 'arrow', cls: 'btn-icon-end' })}${button('تواصل معنا', routes.contact, { variant: 'outline-light' })}`,
   })}
 
@@ -40,13 +38,11 @@ export function about() {
       </div>
       <div class="company-pair">
         <article class="co-card co-card--dark theme-dark">
-          ${logo('west-development-logo', 'white', { alt: '', height: 60, cls: 'co-card__logo' })}
-          <h3><span lang="en" dir="ltr">${dev.name}</span> | ${dev.role}</h3>
+          <h3>${logo('west-development-logo', 'white', { alt: dev.name, height: 84, cls: 'co-card__logo' })}<span class="co-card__role">${dev.role}</span></h3>
           <p>${dev.text}</p>
         </article>
         <article class="co-card">
-          <p class="co-card__wordmark" lang="en" dir="ltr" aria-hidden="true">WEST<span>Construction</span></p>
-          <h3><span lang="en" dir="ltr">${con.name}</span> | ${con.role}</h3>
+          <h3><span class="co-card__wordmark" lang="en" dir="ltr" role="img" aria-label="${con.name}">WEST<span>Construction</span></span><span class="co-card__role">${con.role}</span></h3>
           <p>${con.text}</p>
         </article>
       </div>
@@ -54,22 +50,21 @@ export function about() {
     </div>
   </section>
 
-  <section class="section section--paper" aria-labelledby="principles-title">
+  <section class="section section--paper principles-section" aria-labelledby="principles-title">
     <div class="container">
       ${sectionHead({ eyebrow: 'كيف نعمل', title: 'من دراسة الموقع حتى التسليم', id: 'principles-title' })}
-      <ol class="principles">
-        ${principles.map(
-          (p, i) => html`<li class="principle">
-            <figure class="principle__media">${picture(p.image, { alt: p.alt, sizes: '(min-width: 900px) 40vw, 100vw' })}</figure>
-            <div class="principle__text">
-              <span class="principle__num">${num(i)}</span>
-              <h3>${p.title}</h3>
-              ${paragraphs(p.text)}
-            </div>
-          </li>`,
-        )}
-      </ol>
     </div>
+    <ul class="principles">
+      ${principles.map(
+        (p) => html`<li class="principle">
+          <figure class="principle__media">${picture(p.image, { alt: p.alt, sizes: '(min-width: 960px) 50vw, 100vw' })}</figure>
+          <div class="principle__text">
+            <h3>${p.title}</h3>
+            ${paragraphs(p.text)}
+          </div>
+        </li>`,
+      )}
+    </ul>
   </section>
 
   ${visionBand()}

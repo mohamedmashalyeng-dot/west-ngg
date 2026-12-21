@@ -1,24 +1,28 @@
-import { html, raw, href, ltr } from '../lib/html.mjs';
+import { html, href, ltr } from '../lib/html.mjs';
 import { icon } from '../components/icons.mjs';
 import {
   picture, logo, sectionHead, paragraphs, button, textLink, chips, galleryItem, bigProjectCard,
-  iconTile, contactHref, ctaBand, nameEn,
+  iconTile, contactHref, ctaBand,
 } from '../components/ui.mjs';
-import { pageHero, scrollCue } from '../components/sections.mjs';
+import { pageHero } from '../components/sections.mjs';
 import { routes, whatsappLink } from '../content/site.mjs';
 import { mall, westen, previous, previousIntro, current } from '../content/projects.mjs';
 
 const num = (i) => String(i + 1).padStart(2, '0');
-const mapEmbed = (q) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=14&hl=ar&output=embed`;
-const mapLink = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const mapEmbed = (q, z = 14) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=${z}&hl=ar&output=embed`;
+
+// Clickable photos without captions; all photos of a page open in one lightbox set.
+const photoSet = (items, group, layout) => html`<div class="photo-set photo-set--${layout}">
+  ${items.map((g) => galleryItem(g, group, { sizes: layout === 'band' ? '50vw' : '(min-width: 900px) 40vw, 100vw' }))}
+</div>`;
 
 const crumbs = (label) => [{ label: 'الرئيسية', href: '/' }, { label: 'مشاريعنا', href: routes.projects }, { label }];
 
 // Full-bleed photo hero used by the project landing pages.
-function landingHero({ image, alt, note, crumbsFor, children }) {
-  return html`<section class="landing-hero theme-dark" aria-labelledby="page-title">
+// On phones the photo sits above the text instead of behind it.
+function landingHero({ image, alt, crumbsFor, children, cls = '' }) {
+  return html`<section class="landing-hero theme-dark ${cls}" aria-labelledby="page-title">
     <div class="landing-hero__media">${picture(image, { alt, eager: true, sizes: '100vw' })}</div>
-    ${note ? html`<span class="media-note">${note}</span>` : ''}
     <div class="container landing-hero__inner">
       <nav class="crumbs" aria-label="مسار التصفح"><ol>
         ${crumbsFor.map((c, i) => (i === crumbsFor.length - 1 ? html`<li><span aria-current="page">${c.label}</span></li>` : html`<li><a href="${href(c.href)}">${c.label}</a></li>`))}
@@ -115,11 +119,10 @@ export function mallPage() {
   ${landingHero({
     image: p.cover,
     alt: p.coverAlt,
-    note: p.coverNote,
+    cls: 'landing-hero--mall',
     crumbsFor: crumbs(p.name),
     children: html`
-      ${logo(p.logo, 'white', { alt: '', height: 44, cls: 'landing-hero__logo' })}
-      <h1 id="page-title">${p.name} ${nameEn(p.nameEn)}</h1>
+      <h1 id="page-title" class="landing-hero__brand">${logo(p.logo, 'white', { alt: `${p.name} (${p.nameEn})`, height: 96 })}</h1>
       <p class="landing-hero__tagline">${p.tagline}</p>
       <div class="btn-row">
         ${button('إستثمر الآن', contactHref(p), { variant: 'gold' })}
@@ -137,7 +140,7 @@ export function mallPage() {
         ${p.figures.map((f) => html`<li><strong>${ltr(f.value)}<span>${f.unit}</span></strong><p>${f.label}</p></li>`)}
       </ul>
     </div>
-    <div class="container cue-wrap">${scrollCue('features', 'مميزات المول')}</div>
+    <div class="container">${photoSet(p.photos.afterIntro, p.slug, 'lead')}</div>
   </section>
 
   <section class="section section--deep theme-dark" id="features" aria-labelledby="features-title">
@@ -155,51 +158,25 @@ export function mallPage() {
     </div>
   </section>
 
+  ${photoSet(p.photos.afterFeatures, p.slug, 'band')}
+
   <section class="section section--paper" id="location" aria-labelledby="location-title">
-    <div class="container">
-      <div class="loc-head">
-        <div>
-          <p class="eyebrow">الموقع</p>
-          <h2 id="location-title">${l.title}</h2>
-        </div>
-        <div class="loc-head__text">${paragraphs(l.text)}</div>
+    <div class="container loc-simple">
+      <div class="loc-simple__text">
+        <p class="eyebrow">الموقع</p>
+        <h2 id="location-title">${l.title}</h2>
+        ${paragraphs(l.text)}
+        ${button(l.mapCta, l.mapLink, { variant: 'dark', iconName: 'map', external: true })}
       </div>
-      <div class="loc-layout">
-        <div class="loc-groups">
-          ${l.groups.map(
-            (g) => html`<div class="loc-group">
-              <h3>${icon(g.icon, { size: 22 })}<span>${g.title}</span></h3>
-              <ul>${g.items.map((i) => html`<li>${i}</li>`)}</ul>
-            </div>`,
-          )}
-        </div>
-        <div class="loc-map">
-          <iframe src="${mapEmbed(l.mapQuery)}" title="خريطة موقع ${p.name}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <div class="loc-map__bar">
-            <p>${l.closing}</p>
-            ${button(l.mapCta, mapLink(l.mapQuery), { variant: 'dark', iconName: 'map', external: true })}
-          </div>
-        </div>
+      <div class="loc-simple__map">
+        <iframe src="${mapEmbed(l.mapCoords, 16)}" title="خريطة موقع ${p.name}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
-      <figure class="pyramids-strip">
-        ${picture('giza-pyramids-view', { alt: 'إطلالة على أهرامات الجيزة', sizes: '100vw' })}
-        <figcaption>إطلالة على أهرامات الجيزة، وعلى بُعد نحو 3 دقائق من المتحف المصري الكبير</figcaption>
-      </figure>
     </div>
+    <div class="container">${photoSet(p.photos.afterLocation, p.slug, 'trio')}</div>
   </section>
 
-  <section class="section section--mist" id="gallery" aria-labelledby="gallery-title">
-    <div class="container">
-      ${sectionHead({ eyebrow: 'معرض الصور', title: `${p.name} من التصور إلى التنفيذ`, lead: 'اضغط على أي صورة لعرضها بحجم أكبر.', id: 'gallery-title' })}
-      <h3 class="gallery-subhead">التصميم المعماري <span>صور تعبيرية</span></h3>
-      <div class="gallery gallery--6">
-        ${p.gallery.map((g) => galleryItem(g, p.slug, { sizes: '(min-width: 900px) 33vw, 50vw' }))}
-      </div>
-      <h3 class="gallery-subhead">${p.site.title} <span>${p.site.date}</span></h3>
-      <div class="gallery gallery--4">
-        ${p.site.photos.map((g) => galleryItem(g, `${p.slug}-site`, { sizes: '(min-width: 900px) 25vw, 50vw' }))}
-      </div>
-    </div>
+  <section class="section section--mist section--tight" aria-label="صور المشروع">
+    <div class="container">${photoSet(p.photos.site, p.slug, 'mosaic')}</div>
   </section>
 
   ${ctaBand({ title: 'عنوان نشاطك القادم في حدائق الأهرام', text: 'اسأل فريق المبيعات عن الوحدات المتاحة والمساحات المناسبة لنشاطك، من 39 إلى 900 م².', project: p })}
@@ -217,8 +194,6 @@ export function mallPage() {
 
 /* ---------- WESTEN ---------- */
 
-const placeName = (item) => (typeof item === 'string' ? item : item.name);
-const placeQuery = (item) => (typeof item === 'string' ? `${item}، 6 أكتوبر، الجيزة` : item.q);
 
 export function westenPage() {
   const p = westen;
@@ -229,53 +204,19 @@ export function westenPage() {
   ${landingHero({
     image: p.cover,
     alt: p.coverAlt,
+    cls: 'landing-hero--westen',
     crumbsFor: crumbs('WESTEN | غرب الجامعة'),
     children: html`
-      <p class="landing-hero__eyebrow" lang="ar">${p.hero.eyebrow}</p>
       <h1 id="page-title">${p.hero.title}</h1>
       <p class="landing-hero__lead">${p.hero.text}</p>
       <p class="landing-hero__by">${p.hero.by}</p>
       <div class="btn-row">
-        <a class="btn btn-gold btn-bounce" href="#destinations"><span>${p.hero.cta}</span><span class="btn-bounce__arrow">${icon('down', { size: 20 })}</span></a>
+        <a class="btn btn-gold btn-bounce" href="#advantages"><span>${p.hero.cta}</span><span class="btn-bounce__arrow">${icon('down', { size: 20 })}</span></a>
         ${button('راسلنا على واتساب', whatsappLink(waText), { variant: 'outline-light', iconName: 'whatsapp', external: true })}
       </div>`,
   })}
 
-  <section class="section section--paper" id="destinations" aria-labelledby="dest-title">
-    <div class="container">
-      ${sectionHead({
-        eyebrow: 'الموقع',
-        title: 'وجهات ومعالم محيطة بالمشروع',
-        lead: 'اختر أي وجهة لعرضها على الخريطة.',
-        id: 'dest-title',
-      })}
-      <div class="dest-layout" data-map-explorer>
-        <div class="dest-list">
-          ${p.destinations.map(
-            (g, gi) => html`<details class="dest-group"${gi < 2 ? raw(' open') : ''}>
-              <summary>${icon(g.icon, { size: 22 })}<span class="dest-group__title">${g.title}</span><span class="dest-group__count">${g.items.length}</span><span class="accordion-sign" aria-hidden="true"></span></summary>
-              <ul>
-                ${g.items.map(
-                  (item) => html`<li><a class="dest-place" href="${mapLink(placeQuery(item))}" target="_blank" rel="noopener" data-map-q="${placeQuery(item)}">${icon('pin', { size: 16 })}<span>${placeName(item)}</span></a></li>`,
-                )}
-              </ul>
-            </details>`,
-          )}
-        </div>
-        <div class="dest-map">
-          <div class="dest-map__frame">
-            <iframe src="${mapEmbed(p.mapCenter)}" title="خريطة موقع WESTEN والوجهات المحيطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-map-frame></iframe>
-          </div>
-          <div class="dest-map__bar">
-            <p data-map-label aria-live="polite">يعرض الآن: <strong>WESTEN · غرب الجامعة – أكتوبر بارك</strong></p>
-            <button class="btn btn-outline btn-sm" type="button" data-map-reset data-map-q="${p.mapCenter}" hidden>العودة إلى المشروع</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--sand" aria-labelledby="adv-title">
+  <section class="section section--sand" id="advantages" aria-labelledby="adv-title">
     <div class="container">
       ${sectionHead({ eyebrow: a.eyebrow, title: a.title, lead: a.lead, id: 'adv-title' })}
       <ul class="adv-grid">${a.items.map((i) => iconTile(i))}</ul>
@@ -286,43 +227,37 @@ export function westenPage() {
     </div>
   </section>
 
+  ${photoSet(p.photos.band, 'westen', 'band')}
+
   <section class="section section--paper" id="details" aria-labelledby="details-title">
     <div class="container">
       ${sectionHead({ eyebrow: 'WESTEN', title: d.title, lead: d.text, id: 'details-title' })}
-      <div class="details-layout">
-        <div class="building-stack" aria-label="مكونات المبنى">
-          <p class="building-stack__label">${d.composition}</p>
-          <ol class="floor-stack">
-            ${[...d.floors].reverse().map((f) => html`<li>${f}</li>`)}
-          </ol>
-        </div>
-        <div class="unit-cards">
-          ${d.units.map(
-            (u) => html`<article class="unit-card">
-              <p class="unit-card__size"><strong>${ltr(u.size)}</strong><span>م²</span></p>
-              <h3>وحدات بمساحة ${ltr(u.size)} م²</h3>
-              <ul class="unit-card__facts">
-                <li>${icon('layers', { size: 18 })}<span>تقع ${u.floor === 'الدور الأرضي' ? 'بالدور الأرضي' : 'بالأدوار المتكررة'}</span></li>
-                <li>${icon('bed', { size: 18 })}<span>${u.rooms}</span></li>
-                ${u.extra ? html`<li>${icon('tree', { size: 18 })}<span>${u.extra}</span></li>` : ''}
-              </ul>
-            </article>`,
-          )}
-          <article class="unit-card unit-card--garage">
-            <span class="unit-card__icon">${icon('car', { size: 30 })}</span>
-            <div><h3>${d.garage.title}</h3><p>${d.garage.text}</p></div>
-          </article>
-        </div>
+      <div class="unit-cards unit-cards--with-cta">
+        ${d.units.map(
+          (u) => html`<article class="unit-card">
+            <p class="unit-card__size"><strong>${ltr(u.size)}</strong><span>م²</span></p>
+            <h3>وحدات بمساحة ${ltr(u.size)} م²</h3>
+            <ul class="unit-card__facts">
+              <li>${icon('layers', { size: 18 })}<span>تقع ${u.floor === 'الدور الأرضي' ? 'بالدور الأرضي' : 'بالأدوار المتكررة'}</span></li>
+              <li>${icon('bed', { size: 18 })}<span>${u.rooms}</span></li>
+              ${u.extra ? html`<li>${icon('tree', { size: 18 })}<span>${u.extra}</span></li>` : ''}
+            </ul>
+          </article>`,
+        )}
+        <aside class="unit-enquiry theme-dark" aria-labelledby="unit-enquiry-title">
+          <h3 id="unit-enquiry-title">استفسر عن الوحدات المتاحة</h3>
+          <p>اسأل فريق المبيعات عن الوحدات المتاحة بمساحات 168 و180 م²، وسنتواصل معك.</p>
+          <div class="unit-enquiry__actions">
+            ${button('أرسل استفسارك', contactHref(p), { variant: 'gold' })}
+            ${button('راسلنا على واتساب', whatsappLink(waText), { variant: 'outline-light', iconName: 'whatsapp', external: true })}
+          </div>
+        </aside>
+        <article class="unit-card unit-card--garage">
+          <span class="unit-card__icon">${icon('car', { size: 30 })}</span>
+          <div><h3>${d.garage.title}</h3><p>${d.garage.text}</p></div>
+        </article>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--mist" aria-labelledby="gallery-title">
-    <div class="container">
-      ${sectionHead({ eyebrow: 'معرض الصور', title: 'WESTEN من التصور إلى التنفيذ', lead: 'اضغط على أي صورة لعرضها بحجم أكبر.', id: 'gallery-title' })}
-      <div class="gallery gallery--6">
-        ${p.gallery.map((g) => galleryItem(g, 'westen', { sizes: '(min-width: 900px) 33vw, 50vw' }))}
-      </div>
+      ${photoSet(p.photos.pair, 'westen', 'pair')}
     </div>
   </section>
 
@@ -343,9 +278,12 @@ export function westenPage() {
 
 function previousCard(p, i) {
   const bodyId = `${p.slug}-more`;
+  // One photo per project; the rest open from it in the lightbox.
+  const photos = [{ image: p.cover, alt: p.coverAlt }, ...p.gallery.filter((g) => g.image !== p.cover).map((g) => ({ image: g.image, alt: g.alt }))];
   return html`<article class="work-card" id="${p.slug}" aria-labelledby="${p.slug}-title">
-    <div class="work-card__gallery work-card__gallery--${Math.min(p.gallery.length, 6)}">
-      ${p.gallery.map((g) => galleryItem(g, p.slug, { sizes: '(min-width: 900px) 30vw, 50vw' }))}
+    <div class="work-card__photo">
+      ${photos.map((g, n) => galleryItem(g, p.slug, { sizes: '(min-width: 960px) 50vw, 100vw', cls: n ? 'is-extra' : '' }))}
+      ${photos.length > 1 ? html`<span class="work-card__count" aria-hidden="true">${icon('expand', { size: 16 })}كل الصور (${photos.length})</span>` : ''}
     </div>
     <div class="work-card__body">
       <span class="work-card__num">${num(i)}</span>

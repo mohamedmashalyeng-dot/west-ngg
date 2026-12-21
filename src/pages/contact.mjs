@@ -27,7 +27,7 @@ export function contactPage() {
     <div class="container visit">
       <div>
         <h2 id="visit-title">مقرنا في حدائق الأهرام</h2>
-        <p>${contact.address}. وهو العنوان نفسه لمشروع ميتنج بوينت مول.</p>
+        <p>${contact.address}.</p>
       </div>
       <div class="btn-row">
         ${button('افتح الموقع على الخريطة', contact.mapHref, { variant: 'dark', iconName: 'map', external: true })}
@@ -54,7 +54,7 @@ export function contactPage() {
     active: 'contact',
     title: 'تواصل معنا: فريق مبيعات WEST NGG',
     description:
-      'اتصل بفريق مبيعات WEST NGG على 01000101263، أو راسلنا على واتساب أو البريد الإلكتروني، أو أرسل استفسارك. المقر: 122 ج، حدائق الأهرام، البوابة الأولى، الجيزة.',
+      `اتصل بفريق مبيعات WEST NGG على ${contact.phoneDisplay}، أو راسلنا على واتساب أو البريد الإلكتروني، أو أرسل استفسارك. المقر: 122 ج، حدائق الأهرام، البوابة الأولى، الجيزة.`,
     body,
   };
 }
