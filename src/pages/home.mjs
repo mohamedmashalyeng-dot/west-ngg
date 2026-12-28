@@ -61,7 +61,7 @@ function aboutSection() {
           <div class="founder__bio">${paragraphs(founder.bio)}</div>
           <ul class="founder__cos" aria-label="شركات المجموعة">
             <li>${logo('west-development-logo', 'white', { alt: 'WEST Development — التطوير العقاري', height: 72 })}</li>
-            <li><span class="wordmark" lang="en" dir="ltr" role="img" aria-label="WEST Construction — البناء والتشييد">WEST<span>Construction</span></span></li>
+            <li>${logo('west-construction-logo', 'white', { alt: 'WEST Construction — البناء والتشييد', height: 72 })}</li>
           </ul>
         </div>
       </div>

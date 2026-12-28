@@ -275,5 +275,9 @@
    "1280": "home-hero-poster-1280.webp",
    "640": "home-hero-poster-640.webp"
   }
+ },
+ "brand/west-construction-logo": {
+  "w": 640,
+  "h": 348
  }
 }

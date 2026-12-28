@@ -1076,13 +1076,38 @@ html.lightbox-open { overflow: hidden; }
 .chips--gold li { border-color: var(--gold-300); background: var(--gold-100); color: var(--gold-700); font-weight: 700; }
 
 /* Home hero */
+/* The hero fills the screen under the header. The whole video is shown (contain, never cropped);
+   its edges fade into a background of the same grey, so wide or tall screens show no seams. */
 .hero--video {
-  --mark: clamp(260px, 30vw, 440px);
-  min-height: clamp(540px, 80vh, 780px); padding-block: 56px; justify-content: center; text-align: center;
-  background: #e4e3e1; color: var(--navy-900);
+  --hero-h: calc(100vh - var(--header-h));
+  /* The WEST mark is about 44% of the video height wide; keep the figures clear of it. */
+  --mark: min(calc(var(--hero-h) * 0.5), 34vw);
+  min-height: max(var(--hero-h), 520px); padding-block: 40px; justify-content: center; text-align: center;
+  background: #e3e3e2; color: var(--navy-900);
 }
+@supports (height: 100svh) { .hero--video { --hero-h: calc(100svh - var(--header-h)); } }
 .hero--video::after { display: none; }
-.hero__media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero--video .hero__media { display: flex; align-items: center; justify-content: center; container-type: size; }
+.hero__media video {
+  display: block; width: 100%; height: 100%; object-fit: contain; object-position: center;
+  /* Size the element to the video itself (16:9, as large as fits), so the edge fade lands on the picture's edges. */
+  width: min(100cqw, 100cqh * 16 / 9); height: min(100cqh, 100cqw * 9 / 16);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+/* Portrait tablets: a full-screen hero would leave empty grey above and below the video,
+   so the video sits on top at its own shape and the figures go under it (as on phones). */
+@media (min-width: 721px) and (max-aspect-ratio: 5 / 4) {
+  .hero--video { display: block; min-height: 0; padding: 0 0 48px; }
+  .hero--video .hero__media { position: relative; inset: auto; z-index: auto; aspect-ratio: 16 / 9; }
+  .hero--video .hero__media { display: block; container-type: normal; }
+  .hero__media video { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
+  .hero--video .hero__inner { padding-top: 40px; }
+  .hero-stats, .hero--video .btn-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-stats li:last-child, .hero--video .btn-row > :last-child { grid-column: 2; }
+}
 .hero--video .hero__inner { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 36px; }
 /* Three columns: a figure, the space for the WEST mark in the video, a figure. Buttons line up under the figures. */
 .hero-stats, .hero--video .btn-row { display: grid; grid-template-columns: minmax(0, 1fr) var(--mark) minmax(0, 1fr); justify-items: center; align-items: start; }
@@ -1116,8 +1141,6 @@ html.lightbox-open { overflow: hidden; }
 .founder__bio { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--rule); color: var(--text); font-size: 16.5px; }
 .founder__cos { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(24px, 4vw, 56px); margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--rule); }
 .founder__cos img { height: 72px; width: auto; }
-.wordmark { display: inline-flex; flex-direction: column; color: #fff; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: 0.08em; }
-.wordmark span { margin-top: 6px; color: var(--gold-300); font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; }
 
 /* Big project cards */
 .big-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -1186,8 +1209,6 @@ html.lightbox-open { overflow: hidden; }
 .co-card__logo { height: 84px; width: auto; }
 .co-card__role { color: var(--gold-700); }
 .co-card--dark .co-card__role { color: var(--gold-300); }
-.co-card__wordmark { display: flex; flex-direction: column; min-height: 84px; justify-content: center; color: var(--navy-900); font-size: 30px; font-weight: 800; line-height: 1; letter-spacing: 0.08em; text-align: left; align-items: flex-end; }
-.co-card__wordmark span { margin-top: 4px; color: var(--gold-700); font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase; }
 .co-card h3 { font-size: 21px; }
 .co-card p { margin-top: 10px; color: var(--muted); }
 .principles-section { padding-bottom: 0; }
@@ -1454,6 +1475,8 @@ html.lightbox-open { overflow: hidden; }
 @media (max-width: 720px) {
   .hero--video { display: block; min-height: 0; padding: 0 0 36px; }
   .hero--video .hero__media { position: relative; inset: auto; z-index: auto; aspect-ratio: 16 / 9; }
+  .hero--video .hero__media { display: block; container-type: normal; }
+  .hero__media video { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
   .hero--video .hero__inner { gap: 24px; padding-top: 28px; }
   .hero-stats, .hero--video .btn-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-stats li:last-child { grid-column: 2; }

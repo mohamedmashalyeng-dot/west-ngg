@@ -42,7 +42,7 @@ export function about() {
           <p>${dev.text}</p>
         </article>
         <article class="co-card">
-          <h3><span class="co-card__wordmark" lang="en" dir="ltr" role="img" aria-label="${con.name}">WEST<span>Construction</span></span><span class="co-card__role">${con.role}</span></h3>
+          <h3>${logo('west-construction-logo', 'navy', { alt: con.name, height: 84, cls: 'co-card__logo' })}<span class="co-card__role">${con.role}</span></h3>
           <p>${con.text}</p>
         </article>
       </div>
