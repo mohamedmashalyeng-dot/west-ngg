@@ -19,12 +19,12 @@ Requires Node 18 or newer.
 src/content/      All text and facts (edit these to change copy)
   site.mjs        Contact details, navigation, routes, form settings and messages
   company.mjs     Stats, founder, story, companies, principles, vision/mission/values
-  projects.mjs    Meeting Point Mall, WESTEN, previous works, areas, projects menu
+  projects.mjs    Meeting Point Mall, غرب الجامعة (slug `westen`), previous works, areas, projects menu
   investment.mjs  FAQ topics (one page each) and project examples
   privacy.mjs     Privacy policy sections
 src/pages/        One builder per page type (home, about, projects, project, investment, contact, privacy, 404)
 src/components/   Shared pieces: layout (head/header/footer), UI blocks, page sections, icons
-src/assets/       main.css, main.js, images (WebP photos + brand PNGs + manifest.json)
+src/assets/       main.css, main.js, images (WebP photos + brand PNGs + manifest.json), video/ (home hero loop)
 scripts/          build, serve, check, optimize_image.py
 ```
 
@@ -52,7 +52,7 @@ This writes WebP copies to `src/assets/img/photos/` and registers `karma-7` in `
 | `/من-نحن/` | قصتنا (our story) |
 | `/مشاريعنا/` | All projects |
 | `/projects/` | Meeting Point Mall landing page |
-| `/غرب-الجامعة/` | WESTEN – غرب الجامعة / أكتوبر بارك |
+| `/غرب-الجامعة/` | غرب الجامعة – أكتوبر بارك (residential). The building name WESTEN is not shown anywhere on the site. |
 | `/أعمالنا-السابقة/` | Previous works: Grand Heights, Al Karma, Jazel |
 | `/الأسئلة-والاستثمار/` | FAQ & investment: six topics |
 | `/الأسئلة-والاستثمار/<topic>/` | One page per FAQ topic (accordion) |

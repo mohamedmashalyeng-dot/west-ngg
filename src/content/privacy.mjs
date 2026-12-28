@@ -6,7 +6,7 @@ export const privacy = {
   eyebrow: 'WEST Development NGG · نبيل غبريال جروب',
   title: 'سياسة الخصوصية',
   intro:
-    'توضح هذه السياسة كيفية تعامل WEST Development NGG مع البيانات الشخصية عند استخدام موقع westngg.com أو إرسال استفسار عبر نماذج الشركة، بما في ذلك نماذج إعلانات مشروعاتها مثل WESTEN.',
+    'توضح هذه السياسة كيفية تعامل WEST Development NGG مع البيانات الشخصية عند استخدام موقع westngg.com أو إرسال استفسار عبر نماذج الشركة، بما في ذلك نماذج إعلانات مشروعاتها.',
   sections: [
     {
       id: 'data',

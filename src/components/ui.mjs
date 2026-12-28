@@ -92,7 +92,7 @@ export function breadcrumbs(items) {
 
 export function galleryItem(item, group, { sizes = '(min-width: 900px) 33vw, 100vw', cls = '' } = {}) {
   return html`<figure class="gallery-item ${cls}">
-    <a class="gallery-link" href="${imageUrl(item.image)}" data-lightbox="${group}" data-caption="${item.caption || item.alt}">
+    <a class="gallery-link" href="${imageUrl(item.image)}" data-lightbox="${group}">
       ${picture(item.image, { alt: item.alt || item.caption, sizes })}
       <span class="gallery-zoom">${icon('expand', { size: 18 })}<span class="sr-only">تكبير الصورة</span></span>
     </a>
@@ -123,9 +123,7 @@ export const nameEn = (text) => html`<span class="name-en" lang="en" dir="ltr">$
 
 // Large card for a current project (homepage and projects page).
 export function bigProjectCard(p, { headingTag = 'h3' } = {}) {
-  const title = p.nameEn
-    ? html`${p.name} ${nameEn(p.nameEn)}`
-    : html`<span lang="en" dir="ltr">${p.name}</span><span class="big-card__sub">${p.nameAr}</span>`;
+  const title = p.nameEn ? html`${p.name} ${nameEn(p.nameEn)}` : p.name;
   return html`<article class="big-card">
     <a class="big-card__media" href="${href(p.path)}" tabindex="-1" aria-hidden="true">
       ${picture(p.cardImage || p.cover, { alt: '', sizes: '(min-width: 900px) 50vw, 100vw' })}

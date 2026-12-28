@@ -1,29 +1,35 @@
 import { html, href, ltr } from '../lib/html.mjs';
 import { icon } from '../components/icons.mjs';
 import {
-  picture, logo, sectionHead, paragraphs, button, textLink, bigProjectCard, contactChannels, enquiryForm,
+  picture, imageUrl, logo, sectionHead, paragraphs, button, textLink, bigProjectCard, contactChannels, enquiryForm,
 } from '../components/ui.mjs';
 import { routes } from '../content/site.mjs';
 import { stats, aboutIntro, founder } from '../content/company.mjs';
 import { current, areas, projectBySlug } from '../content/projects.mjs';
 import { faqIntro, faqTopics } from '../content/investment.mjs';
 
+// The WEST mark turning in stone, on a light background. The figures sit on either
+// side of it, so the hero is light with navy text (on phones they sit below the video).
 function hero() {
-  return html`<section class="hero theme-dark" aria-labelledby="hero-title">
-    <div class="hero__media">${picture('mpm-front-dusk', { alt: '', eager: true, sizes: '100vw' })}</div>
+  return html`<section class="hero hero--video" aria-labelledby="hero-title">
+    <div class="hero__media">
+      <video autoplay muted loop playsinline preload="auto" poster="${imageUrl('home-hero-poster')}" aria-hidden="true" data-hero-video>
+        <source src="/assets/video/home-hero.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="container hero__inner">
       <h1 id="hero-title" class="sr-only">West Development | نبيل غبريال جروب</h1>
       <ul class="hero-stats">
         ${stats.map(
           (s) => html`<li>
             <span class="hero-stats__value">${ltr(s.value)}</span>
-            <span class="hero-stats__label">${s.ar}<span lang="en" dir="ltr">${s.en}</span></span>
+            <span class="hero-stats__label">${s.label}</span>
           </li>`,
         )}
       </ul>
       <div class="btn-row">
         ${button('استكشف مشاريعنا', '#projects', { variant: 'gold' })}
-        ${button('تواصل معنا', routes.contact, { variant: 'outline-light' })}
+        ${button('تواصل معنا', routes.contact, { variant: 'outline' })}
       </div>
     </div>
   </section>`;
@@ -44,7 +50,10 @@ function aboutSection() {
     </div>
     <article class="founder theme-dark" aria-labelledby="founder-name">
       <div class="container founder__inner">
-        <div class="founder__visual">${logo('ngg-logo-ar', 'white', { alt: 'نبيل غبريال جروب', height: 140 })}</div>
+        <div class="founder__visual">
+          <figure class="founder__photo">${picture('founder-nabil', { alt: founder.name, sizes: '(min-width: 960px) 30vw, 70vw' })}</figure>
+          ${logo('ngg-logo-ar', 'white', { alt: 'نبيل غبريال جروب', height: 140, cls: 'founder__logo' })}
+        </div>
         <div class="founder__content">
           <p class="founder__role">${founder.role}</p>
           <h3 id="founder-name" class="founder__name">${founder.name}</h3>
@@ -119,7 +128,7 @@ function contactSection() {
       <div class="contact-layout__info theme-dark">
         <p class="eyebrow">تواصل معنا</p>
         <h2 id="contact-title">تحدّث مع فريق المبيعات</h2>
-        <p>اسأل عن الوحدات المتاحة في ميتنج بوينت مول و WESTEN، أو اترك رسالتك وسنتواصل معك.</p>
+        <p>اسأل عن الوحدات المتاحة في ميتنج بوينت مول وغرب الجامعة، أو اترك رسالتك وسنتواصل معك.</p>
         ${contactChannels()}
       </div>
       <div class="contact-layout__form" id="enquiry">${enquiryForm()}</div>
@@ -133,7 +142,7 @@ export function home() {
     active: 'home',
     title: 'West Development | نبيل غبريال جروب — خبرة +20 عامًا و+1,000 تسليم',
     description:
-      'West Development من نبيل غبريال جروب: خبرة تتجاوز 20 عامًا في الإنشاءات و1,000 وحدة تم تسليمها. اكتشف ميتنج بوينت مول في حدائق الأهرام و WESTEN في غرب الجامعة بمدينة 6 أكتوبر.',
+      'West Development من نبيل غبريال جروب: خبرة تتجاوز 20 عامًا في الإنشاءات و1,000 وحدة تم تسليمها. اكتشف ميتنج بوينت مول في حدائق الأهرام ومشروعنا السكني في غرب الجامعة بمدينة 6 أكتوبر.',
     body: html`${hero()}${aboutSection()}${projectsSection()}${faqSection()}${contactSection()}`,
   };
 }

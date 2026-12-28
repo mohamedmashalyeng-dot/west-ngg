@@ -7,22 +7,6 @@
    "960": "hero-west-cairo-960.webp"
   }
  },
- "mpm-render": {
-  "w": 1920,
-  "h": 1080,
-  "files": {
-   "1600": "mpm-render-1600.webp",
-   "800": "mpm-render-800.webp"
-  }
- },
- "giza-pyramids-view": {
-  "w": 1920,
-  "h": 2560,
-  "files": {
-   "1200": "giza-pyramids-view-1200.webp",
-   "700": "giza-pyramids-view-700.webp"
-  }
- },
  "karma-construction": {
   "w": 2000,
   "h": 1333,
@@ -77,30 +61,6 @@
   "files": {
    "1000": "karma-6-1000.webp",
    "560": "karma-6-560.webp"
-  }
- },
- "west-uni-site-1": {
-  "w": 960,
-  "h": 1280,
-  "files": {
-   "960": "west-uni-site-1-960.webp",
-   "560": "west-uni-site-1-560.webp"
-  }
- },
- "west-uni-site-2": {
-  "w": 1600,
-  "h": 1200,
-  "files": {
-   "1400": "west-uni-site-2-1400.webp",
-   "700": "west-uni-site-2-700.webp"
-  }
- },
- "west-uni-site-3": {
-  "w": 1600,
-  "h": 1200,
-  "files": {
-   "1400": "west-uni-site-3-1400.webp",
-   "700": "west-uni-site-3-700.webp"
   }
  },
  "grand-heights-before": {
@@ -159,14 +119,6 @@
    "800": "mpm-front-dusk-800.webp"
   }
  },
- "mpm-street": {
-  "w": 1920,
-  "h": 1080,
-  "files": {
-   "1600": "mpm-street-1600.webp",
-   "800": "mpm-street-800.webp"
-  }
- },
  "mpm-plaza-above": {
   "w": 1920,
   "h": 1080,
@@ -181,14 +133,6 @@
   "files": {
    "1600": "mpm-plaza-walk-1600.webp",
    "800": "mpm-plaza-walk-800.webp"
-  }
- },
- "mpm-tower": {
-  "w": 1920,
-  "h": 1080,
-  "files": {
-   "1600": "mpm-tower-1600.webp",
-   "800": "mpm-tower-800.webp"
   }
  },
  "mpm-rooftops": {
@@ -269,6 +213,67 @@
   "files": {
    "1400": "westen-corner-1400.webp",
    "700": "westen-corner-700.webp"
+  }
+ },
+ "mpm-elevation-front": {
+  "w": 6000,
+  "h": 3375,
+  "files": {
+   "1920": "mpm-elevation-front-1920.webp",
+   "960": "mpm-elevation-front-960.webp"
+  }
+ },
+ "mpm-elevation-side": {
+  "w": 6000,
+  "h": 3375,
+  "files": {
+   "1600": "mpm-elevation-side-1600.webp",
+   "800": "mpm-elevation-side-800.webp"
+  }
+ },
+ "mpm-entrance-logo": {
+  "w": 1280,
+  "h": 701,
+  "files": {
+   "1280": "mpm-entrance-logo-1280.webp",
+   "640": "mpm-entrance-logo-640.webp"
+  }
+ },
+ "principle-site-study": {
+  "w": 737,
+  "h": 346,
+  "files": {
+   "737": "principle-site-study-737.webp"
+  }
+ },
+ "principle-engineers-plans": {
+  "w": 739,
+  "h": 344,
+  "files": {
+   "739": "principle-engineers-plans-739.webp"
+  }
+ },
+ "principle-handover-inspection": {
+  "w": 737,
+  "h": 346,
+  "files": {
+   "737": "principle-handover-inspection-737.webp"
+  }
+ },
+ "founder-nabil": {
+  "w": 2180,
+  "h": 2344,
+  "files": {
+   "900": "founder-nabil-900.webp",
+   "480": "founder-nabil-480.webp"
+  }
+ },
+ "home-hero-poster": {
+  "w": 1280,
+  "h": 720,
+  "files": {
+   "1280": "home-hero-poster-1280.webp",
+   "640": "home-hero-poster-640.webp"
   }
  }
 }

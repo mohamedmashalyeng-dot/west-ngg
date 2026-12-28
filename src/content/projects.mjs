@@ -11,9 +11,9 @@ export const mall = {
   area: 'حدائق الأهرام',
   city: 'الجيزة',
   logo: 'meeting-point-logo',
-  cover: 'mpm-render',
-  coverAlt: 'تصور معماري لساحة البلازا والواجهات التجارية في ميتنج بوينت مول',
-  cardImage: 'mpm-street',
+  cover: 'mpm-elevation-front',
+  coverAlt: 'تصور معماري للواجهة الرئيسية لميتنج بوينت مول ومدخل البلازا بين المبنيين',
+  cardImage: 'mpm-elevation-side',
   tagline: 'في قلب حدائق الأهرام',
   card: {
     lead: 'ميتنج بوينت مول أول مول مرخص في حدائق الأهرام بمساحات متنوعة للأنشطة التجارية والطبية والإدارية، ضمن مشروع يجمع بين التصميم المعاصر وتعدد الوجهات.',
@@ -49,12 +49,12 @@ export const mall = {
     mapLink: 'https://share.google/hbl7540pGUHKLM8hN',
   },
   // Photos are spread through the page (no gallery, no captions), in the order of a
-  // visit: the street and entrance first, the plaza, the rooftops, then the site today.
+  // visit: the facades and entrance first, the plaza, the rooftops, then the site today.
   photos: {
     afterIntro: [
-      { image: 'mpm-street', alt: 'تصور معماري لمبنيي ميتنج بوينت مول من مستوى الشارع وقت الغروب' },
+      { image: 'mpm-elevation-side', alt: 'تصور معماري لواجهات ميتنج بوينت مول الزجاجية من زاوية جانبية' },
       { image: 'mpm-front-dusk', alt: 'تصور معماري للواجهة الرئيسية لميتنج بوينت مول ومدخله وقت الغروب' },
-      { image: 'mpm-tower', alt: 'تصور للافتة Meeting Point المضاءة أعلى برج المدخل' },
+      { image: 'mpm-entrance-logo', alt: 'تصور لبرج مدخل ميتنج بوينت مول وعليه شعار Meeting Point المضاء' },
     ],
     afterFeatures: [
       { image: 'mpm-plaza-above', alt: 'تصور للبلازا الداخلية بالنوافير وجلسات الكافيهات بين واجهات الوحدات' },
@@ -76,17 +76,16 @@ export const mall = {
   },
 };
 
-// Destination categories around WESTEN. `q` overrides the map search text.
+// The residential project in غرب الجامعة. Its building name is not shown on the site.
 export const westen = {
   slug: 'westen',
   path: routes.westen,
-  name: 'WESTEN',
-  nameAr: 'غرب الجامعة – أكتوبر بارك',
+  name: 'غرب الجامعة – أكتوبر بارك',
   type: 'سكني',
   area: 'غرب الجامعة',
   city: '6 أكتوبر',
   cover: 'westen-front',
-  coverAlt: 'تصور معماري لواجهة مشروع WESTEN في غرب الجامعة',
+  coverAlt: 'تصور معماري لواجهة المشروع السكني في غرب الجامعة',
   card: {
     lead: 'وحدات سكنية بتصميم معاصر ومساحات مدروسة، في منطقة غرب الجامعة بمدينة السادس من أكتوبر، بالقرب من وصلة دهشور.',
     cta: 'استكشف الوحدات',
@@ -94,13 +93,13 @@ export const westen = {
   hero: {
     title: 'حياة سكنية متوازنة في غرب الجامعة بمدينة 6 أكتوبر',
     text: 'موقع يجمع بين الطابع السكني وسهولة الوصول إلى المحاور الرئيسية والمراكز التجارية والتعليمية والخدمات المحيطة، ليمنحك خيارات متعددة تلائم احتياجات حياتك اليومية.',
-    by: 'WESTEN من WEST Development | نبيل غبريال جروب',
+    by: 'من WEST Development | نبيل غبريال جروب',
     cta: 'اكتشف المشروع',
   },
   advantages: {
     eyebrow: 'مزايا الموقع',
     title: 'موقع مميز.. ومزايا تنعكس على تفاصيل حياتك',
-    lead: 'اختيارك للسكن في WESTEN بمنطقة غرب الجامعة – أكتوبر بارك يمنحك موقعًا يجمع بين هدوء الحياة السكنية وسهولة الوصول إلى مختلف احتياجاتك اليومية.',
+    lead: 'اختيارك للسكن في منطقة غرب الجامعة – أكتوبر بارك يمنحك موقعًا يجمع بين هدوء الحياة السكنية وسهولة الوصول إلى مختلف احتياجاتك اليومية.',
     items: [
       { text: 'تنقل أسهل وخيارات متعددة', icon: 'road' },
       { text: 'احتياجاتك اليومية في نطاقك', icon: 'cart' },
@@ -110,7 +109,7 @@ export const westen = {
       { text: 'ضمن نطاق عمراني قائم', icon: 'home' },
     ],
     text: 'من شبكة الطرق والمحاور الرئيسية التي تسهّل تنقلك، إلى المراكز التجارية والخدمات التعليمية والطبية، مرورًا بالمطاعم والوجهات الترفيهية والأندية الرياضية، وصولًا إلى المجتمعات السكنية القائمة التي تضيف إلى المنطقة حيوية وتكاملًا عمرانيًا.',
-    closing: 'اكتشف كيف يجعل موقع WESTEN تفاصيل حياتك اليومية أكثر سهولة وتنوعًا',
+    closing: 'اكتشف كيف يجعل موقع المشروع تفاصيل حياتك اليومية أكثر سهولة وتنوعًا',
   },
   details: {
     title: 'تفاصيل المشروع',
@@ -121,15 +120,10 @@ export const westen = {
     ],
     garage: { title: 'جراج مخصص', text: 'لخدمة الوحدات السكنية بالمشروع' },
   },
-  // Photos are spread through the page, without captions.
+  // Renders only: the building has not been built yet, so there are no site photos.
   photos: {
     band: [
-      { image: 'westen-corner', alt: 'تصور معماري لمبنى WESTEN من زاوية جانبية' },
-      { image: 'west-uni-site-2', alt: 'الهيكل الإنشائي لمشروع WESTEN أثناء التنفيذ' },
-    ],
-    pair: [
-      { image: 'west-uni-site-3', alt: 'أعمال المباني في مشروع WESTEN' },
-      { image: 'west-uni-site-1', alt: 'شرفات مبنى WESTEN أثناء التنفيذ' },
+      { image: 'westen-corner', alt: 'تصور معماري للمبنى السكني في غرب الجامعة من زاوية جانبية' },
     ],
   },
 };
@@ -235,13 +229,13 @@ export const projectBySlug = Object.fromEntries(allProjects.map((p) => [p.slug, 
 // Areas the group has worked in, shown on the homepage.
 export const areas = [
   { name: 'الدقي', image: 'gazel-render', alt: 'مبنى جازل في الدقي', projects: ['jazel'] },
-  { name: '6 أكتوبر', image: 'westen-corner', alt: 'مبنى WESTEN في 6 أكتوبر', projects: ['westen', 'grand-heights'] },
+  { name: '6 أكتوبر', image: 'westen-corner', alt: 'تصور للمبنى السكني في غرب الجامعة بمدينة 6 أكتوبر', projects: ['westen', 'grand-heights'] },
   { name: 'حدائق الأهرام', image: 'karma-2', alt: 'إحدى عمارات الكرمة في حدائق الأهرام', projects: ['meeting-point-mall', 'al-karma'] },
 ];
 
 // Projects menu (header dropdown, mobile menu, footer).
 export const projectMenu = [
   { name: mall.name, meta: `${mall.type} · ${mall.area}`, href: mall.path },
-  { name: `${westen.name} | غرب الجامعة`, meta: `${westen.type} · ${westen.city}`, href: westen.path },
+  { name: westen.name, meta: `${westen.type} · ${westen.city}`, href: westen.path },
   { name: 'أعمالنا السابقة', meta: 'جراند هايتس · الكرمة · جازل', href: routes.previous },
 ];

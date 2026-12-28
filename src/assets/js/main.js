@@ -135,7 +135,6 @@
     var links = document.querySelectorAll('[data-lightbox]');
     if (!dialog || !links.length || typeof dialog.showModal !== 'function') return;
     var img = dialog.querySelector('[data-lightbox-img]');
-    var caption = dialog.querySelector('[data-lightbox-caption]');
     var count = dialog.querySelector('[data-lightbox-count]');
     var prev = dialog.querySelector('[data-lightbox-prev]');
     var next = dialog.querySelector('[data-lightbox-next]');
@@ -149,7 +148,6 @@
       var thumb = link.querySelector('img');
       img.src = link.getAttribute('href');
       img.alt = thumb ? thumb.alt : '';
-      caption.textContent = link.getAttribute('data-caption') || '';
       count.textContent = group.length > 1 ? 'الصورة ' + (index + 1) + ' من ' + group.length : '';
       prev.hidden = next.hidden = group.length < 2;
     }
@@ -178,6 +176,15 @@
       img.removeAttribute('src');
       if (opener) opener.focus();
     });
+  }
+
+  /* ---------- Home hero video ---------- */
+  // The loop is decoration: stop it for visitors who ask for less motion.
+  function initHeroVideo() {
+    var video = document.querySelector('[data-hero-video]');
+    if (!video || !reduceMotion) return;
+    video.removeAttribute('autoplay');
+    video.pause();
   }
 
   /* ---------- Gentle reveal on scroll ---------- */
@@ -457,6 +464,7 @@
     initMobileMenu();
     initMobileCollapse();
     initLightbox();
+    initHeroVideo();
     initQuickContact();
     initEnquiryForm();
     initMore();

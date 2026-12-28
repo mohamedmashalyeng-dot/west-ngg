@@ -12,7 +12,7 @@ const num = (i) => String(i + 1).padStart(2, '0');
 const mapEmbed = (q, z = 14) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=${z}&hl=ar&output=embed`;
 
 // Clickable photos without captions; all photos of a page open in one lightbox set.
-const photoSet = (items, group, layout) => html`<div class="photo-set photo-set--${layout}">
+const photoSet = (items, group, layout, cls = '') => html`<div class="photo-set photo-set--${layout} ${cls}">
   ${items.map((g) => galleryItem(g, group, { sizes: layout === 'band' ? '50vw' : '(min-width: 900px) 40vw, 100vw' }))}
 </div>`;
 
@@ -61,7 +61,7 @@ export function projectsIndex() {
     lead: 'مشروعات تعكس خبرتنا في التطوير والتنفيذ، نمنحك من خلالها صورة واضحة عن رؤيتنا وخططنا في الدقي و6 أكتوبر وحدائق الأهرام.',
     aside: html`<ul class="jump-list" aria-label="انتقل إلى مشروع">
       <li><a href="${href(mall.path)}">${mall.name}<span>${mall.area}</span></a></li>
-      <li><a href="${href(westen.path)}"><span lang="en" dir="ltr" class="jump-list__name">WESTEN</span><span>غرب الجامعة، 6 أكتوبر</span></a></li>
+      <li><a href="${href(westen.path)}">${westen.name}<span>${westen.city}</span></a></li>
       <li><a href="${href(routes.previous)}">أعمالنا السابقة<span>جراند هايتس · الكرمة · جازل</span></a></li>
     </ul>`,
   })}
@@ -102,9 +102,9 @@ export function projectsIndex() {
   return {
     path: routes.projects,
     active: 'projects',
-    title: 'مشاريعنا: ميتنج بوينت مول و WESTEN وأعمالنا السابقة',
+    title: 'مشاريعنا: ميتنج بوينت مول وغرب الجامعة وأعمالنا السابقة',
     description:
-      'مشروعات WEST Development: ميتنج بوينت مول أول مول مرخص في حدائق الأهرام، و WESTEN في غرب الجامعة بمدينة 6 أكتوبر، وأعمالنا السابقة جراند هايتس والكرمة وجازل.',
+      'مشروعات WEST Development: ميتنج بوينت مول أول مول مرخص في حدائق الأهرام، ومشروعنا السكني في غرب الجامعة بمدينة 6 أكتوبر، وأعمالنا السابقة جراند هايتس والكرمة وجازل.',
     body,
   };
 }
@@ -176,7 +176,7 @@ export function mallPage() {
   </section>
 
   <section class="section section--mist section--tight" aria-label="صور المشروع">
-    <div class="container">${photoSet(p.photos.site, p.slug, 'mosaic')}</div>
+    <div class="container">${photoSet(p.photos.site, p.slug, 'trio', 'photo-set--flush')}</div>
   </section>
 
   ${ctaBand({ title: 'عنوان نشاطك القادم في حدائق الأهرام', text: 'اسأل فريق المبيعات عن الوحدات المتاحة والمساحات المناسبة لنشاطك، من 39 إلى 900 م².', project: p })}
@@ -192,20 +192,20 @@ export function mallPage() {
   };
 }
 
-/* ---------- WESTEN ---------- */
+/* ---------- غرب الجامعة (residential, slug westen) ---------- */
 
 
 export function westenPage() {
   const p = westen;
   const a = p.advantages;
   const d = p.details;
-  const waText = 'مرحبًا، أريد معرفة المزيد عن مشروع WESTEN في غرب الجامعة.';
+  const waText = 'مرحبًا، أريد معرفة المزيد عن مشروع غرب الجامعة – أكتوبر بارك.';
   const body = html`
   ${landingHero({
     image: p.cover,
     alt: p.coverAlt,
     cls: 'landing-hero--westen',
-    crumbsFor: crumbs('WESTEN | غرب الجامعة'),
+    crumbsFor: crumbs(p.name),
     children: html`
       <h1 id="page-title">${p.hero.title}</h1>
       <p class="landing-hero__lead">${p.hero.text}</p>
@@ -231,7 +231,7 @@ export function westenPage() {
 
   <section class="section section--paper" id="details" aria-labelledby="details-title">
     <div class="container">
-      ${sectionHead({ eyebrow: 'WESTEN', title: d.title, lead: d.text, id: 'details-title' })}
+      ${sectionHead({ eyebrow: p.name, title: d.title, lead: d.text, id: 'details-title' })}
       <div class="unit-cards unit-cards--with-cta">
         ${d.units.map(
           (u) => html`<article class="unit-card">
@@ -257,19 +257,18 @@ export function westenPage() {
           <div><h3>${d.garage.title}</h3><p>${d.garage.text}</p></div>
         </article>
       </div>
-      ${photoSet(p.photos.pair, 'westen', 'pair')}
     </div>
   </section>
 
-  ${ctaBand({ title: 'اكتشف وحدتك في WESTEN', text: 'اسأل فريق المبيعات عن الوحدات المتاحة بمساحات 168 و180 م².', project: p })}
+  ${ctaBand({ title: 'اكتشف وحدتك في غرب الجامعة', text: 'اسأل فريق المبيعات عن الوحدات المتاحة بمساحات 168 و180 م².', project: p })}
   ${otherProjects(p.slug)}`;
 
   return {
     path: p.path,
     active: 'projects',
-    title: 'WESTEN | غرب الجامعة – أكتوبر بارك: وحدات سكنية في 6 أكتوبر',
+    title: 'غرب الجامعة – أكتوبر بارك: وحدات سكنية في 6 أكتوبر',
     description:
-      'WESTEN من WEST Development في غرب الجامعة – أكتوبر بارك بمدينة 6 أكتوبر، قرب وصلة دهشور. وحدات 168 م² بحديقة خاصة 115 م² و180 م² بثلاث غرف نوم، وجراج مخصص.',
+      'مشروع سكني من WEST Development في غرب الجامعة – أكتوبر بارك بمدينة 6 أكتوبر، قرب وصلة دهشور. وحدات 168 م² بحديقة خاصة 115 م² و180 م² بثلاث غرف نوم، وجراج مخصص.',
     body,
   };
 }
@@ -354,7 +353,7 @@ export function previousPage() {
     <div class="container work-list">${previous.map((p, i) => previousCard(p, i))}</div>
   </section>
 
-  ${ctaBand({ primary: { label: 'مشروعاتنا الحالية', href: routes.projects }, title: 'خبرة سابقة.. ومشروعات جديدة', text: 'تعرّف على مشروعاتنا الحالية: ميتنج بوينت مول في حدائق الأهرام و WESTEN في 6 أكتوبر.' })}
+  ${ctaBand({ primary: { label: 'مشروعاتنا الحالية', href: routes.projects }, title: 'خبرة سابقة.. ومشروعات جديدة', text: 'تعرّف على مشروعاتنا الحالية: ميتنج بوينت مول في حدائق الأهرام ومشروعنا السكني في غرب الجامعة.' })}
   ${otherProjects('previous')}`;
 
   return {

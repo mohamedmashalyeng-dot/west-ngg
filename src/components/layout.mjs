@@ -156,7 +156,6 @@ function footer() {
 <dialog class="lightbox" aria-label="عارض الصور" data-lightbox-dialog>
   <figure class="lightbox__figure">
     <img alt="" data-lightbox-img>
-    <figcaption data-lightbox-caption></figcaption>
   </figure>
   <p class="lightbox__count" data-lightbox-count></p>
   <button class="lightbox__btn lightbox__close" type="button" data-lightbox-close>${icon('close', { size: 24 })}<span class="sr-only">إغلاق</span></button>

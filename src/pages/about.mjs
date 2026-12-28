@@ -70,7 +70,7 @@ export function about() {
   ${visionBand()}
   ${valuesSection()}
 
-  ${ctaBand({ primary: { label: 'تصفّح المشروعات', href: routes.projects }, title: 'تصفّح مشروعاتنا', text: 'ميتنج بوينت مول في حدائق الأهرام، و WESTEN في غرب الجامعة، وأعمالنا السابقة في الدقي و6 أكتوبر وحدائق الأهرام.' })}`;
+  ${ctaBand({ primary: { label: 'تصفّح المشروعات', href: routes.projects }, title: 'تصفّح مشروعاتنا', text: 'ميتنج بوينت مول في حدائق الأهرام، ومشروعنا السكني في غرب الجامعة، وأعمالنا السابقة في الدقي و6 أكتوبر وحدائق الأهرام.' })}`;
 
   return {
     path: routes.about,

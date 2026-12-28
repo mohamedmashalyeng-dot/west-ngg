@@ -50,6 +50,7 @@ async function main() {
 
   await cp(join(assets, 'css'), join(dist, 'assets', 'css'), { recursive: true });
   await cp(join(assets, 'js'), join(dist, 'assets', 'js'), { recursive: true });
+  await cp(join(assets, 'video'), join(dist, 'assets', 'video'), { recursive: true });
   await cp(join(assets, 'img'), join(dist, 'assets', 'img'), {
     recursive: true,
     filter: (src) => !src.endsWith('manifest.json'),
