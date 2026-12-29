@@ -1141,7 +1141,6 @@ html.lightbox-open { overflow: hidden; }
 .founder__visual { order: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; align-self: stretch; padding: 24px; border-inline-start: 1px solid var(--rule); }
 .founder__photo { width: min(100%, 340px); border-bottom: 1px solid var(--rule); }
 .founder__photo img { display: block; width: 100%; height: auto; }
-.founder__logo { height: clamp(72px, 6vw, 110px); width: auto; }
 .founder__role { color: var(--gold-300); font-weight: 700; font-size: 15px; }
 .founder__name { margin-top: 4px; font-size: clamp(30px, 1.6vw + 18px, 42px); }
 .founder__title { margin-top: 6px; color: #fff; font-weight: 500; }

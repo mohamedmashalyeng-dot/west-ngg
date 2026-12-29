@@ -52,7 +52,6 @@ function aboutSection() {
       <div class="container founder__inner">
         <div class="founder__visual">
           <figure class="founder__photo">${picture('founder-nabil', { alt: founder.name, sizes: '(min-width: 960px) 30vw, 70vw' })}</figure>
-          ${logo('ngg-logo-ar', 'white', { alt: 'نبيل غبريال جروب', height: 140, cls: 'founder__logo' })}
         </div>
         <div class="founder__content">
           <p class="founder__role">${founder.role}</p>
