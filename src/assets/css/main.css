@@ -878,6 +878,10 @@ html.menu-open { overflow: hidden; }
 .site-footer__col a:hover { color: #fff; text-decoration: underline; }
 .site-footer__contact li { display: flex; align-items: flex-start; gap: 10px; }
 .site-footer__contact .icon { flex: none; margin-top: 4px; color: var(--gold-300); }
+.site-footer__social { display: flex; gap: 10px; margin-top: 18px; }
+.site-footer__social li + li { margin-top: 0; }
+.site-footer__social a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%; color: #fff; }
+.site-footer__social a:hover { border-color: var(--gold-300); color: var(--gold-300); text-decoration: none; }
 .site-footer__bottom {
   display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
   margin-top: 32px; padding-block: 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px;

@@ -1,7 +1,7 @@
 import { html, raw, href, ltr } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
 import { logo } from './ui.mjs';
-import { site, contact, nav, routes, whatsappLink } from '../content/site.mjs';
+import { site, contact, nav, routes, social, whatsappLink } from '../content/site.mjs';
 import { projectMenu } from '../content/projects.mjs';
 
 const canonical = (path) => site.url + encodeURI(path);
@@ -16,6 +16,7 @@ function head({ title, description, path, assetVersion, image, noindex }) {
     alternateName: [site.groupEn, site.groupAr],
     url: site.url,
     logo: `${site.url}/assets/img/brand/west-development-logo-navy.png`,
+    sameAs: social.map((s) => s.href),
     telephone: contact.phoneIntl,
     email: contact.email,
     address: { '@type': 'PostalAddress', streetAddress: contact.address, addressLocality: 'الجيزة', addressCountry: 'EG' },
@@ -138,6 +139,9 @@ function footer(waText) {
         <li>${icon('phone', { size: 18 })}<a href="${contact.phoneHref}">${ltr(contact.phoneDisplay)}</a></li>
         <li>${icon('whatsapp', { size: 18 })}<a href="${whatsappLink(waText)}" target="_blank" rel="noopener">واتساب</a></li>
         <li>${icon('mail', { size: 18 })}<a href="mailto:${contact.email}">${ltr(contact.email)}</a></li>
+      </ul>
+      <ul class="site-footer__social" aria-label="حساباتنا على وسائل التواصل">
+        ${social.map((s) => html`<li><a href="${s.href}" target="_blank" rel="noopener">${icon(s.key, { size: 20 })}<span class="sr-only">${s.label}</span></a></li>`)}
       </ul>
     </div>
   </div>

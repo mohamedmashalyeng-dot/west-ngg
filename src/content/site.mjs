@@ -24,6 +24,12 @@ export const contact = {
     'https://www.google.com/maps/search/?api=1&query=122%20%D8%AC%20%D8%AD%D8%AF%D8%A7%D8%A6%D9%82%20%D8%A7%D9%84%D8%A3%D9%87%D8%B1%D8%A7%D9%85%20%D8%A7%D9%84%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9',
 };
 
+export const social = [
+  { key: 'facebook', label: 'فيسبوك', href: 'https://www.facebook.com/westdevelopmentNGG/' },
+  { key: 'instagram', label: 'إنستغرام', href: 'https://www.instagram.com/westdevelopmentngg/' },
+  { key: 'linkedin', label: 'لينكدإن', href: 'https://www.linkedin.com/company/west-ngg/' },
+];
+
 export const whatsappLink = (text = contact.whatsappText) =>
   `${contact.whatsappHref}?text=${encodeURIComponent(text)}`;
 
