@@ -67,7 +67,7 @@ function header(active) {
   return html`<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a class="brand" href="/">${logo('west-development-logo', 'navy', { alt: 'WEST Development · نبيل غبريال جروب — الصفحة الرئيسية', height: 56 })}</a>
+    <a class="brand" href="/">${logo('ngg-logo-ar', 'navy', { alt: 'نبيل غبريال جروب — الصفحة الرئيسية', height: 56 })}</a>
     <nav class="main-nav" aria-label="القائمة الرئيسية">
       <ul class="main-nav__list">
         ${desktopItems.map((n) =>
@@ -118,7 +118,7 @@ function footer() {
   return html`<footer class="site-footer theme-dark" data-footer>
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
-      ${logo('west-development-logo', 'white', { alt: 'WEST Development · نبيل غبريال جروب', height: 84 })}
+      ${logo('ngg-logo-ar', 'white', { alt: 'نبيل غبريال جروب', height: 84 })}
       <p>${site.summary}</p>
     </div>
     <nav class="site-footer__col" aria-labelledby="ft-company">

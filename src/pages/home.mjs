@@ -45,7 +45,7 @@ function aboutSection() {
           <p class="lead">${aboutIntro.text}</p>
           ${textLink('اقرأ قصتنا', routes.about)}
         </div>
-        <div class="about-home__logo">${logo('west-development-logo', 'navy', { alt: 'WEST Development', height: 150 })}</div>
+        <div class="about-home__logo">${logo('ngg-logo-ar', 'navy', { alt: 'نبيل غبريال جروب', height: 150 })}</div>
       </div>
     </div>
     <article class="founder theme-dark" aria-labelledby="founder-name">
