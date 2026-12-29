@@ -114,7 +114,7 @@ export function projectsIndex() {
 export function mallPage() {
   const p = mall;
   const l = p.location;
-  const waText = `مرحبًا، أريد معرفة المزيد عن ${p.name}.`;
+  const waText = p.waText;
   const body = html`
   ${landingHero({
     image: p.cover,
@@ -125,7 +125,7 @@ export function mallPage() {
       <h1 id="page-title" class="landing-hero__brand">${logo(p.logo, 'white', { alt: `${p.name} (${p.nameEn})`, height: 96 })}</h1>
       <p class="landing-hero__tagline">${p.tagline}</p>
       <div class="btn-row">
-        ${button('إستثمر الآن', contactHref(p), { variant: 'gold' })}
+        ${button('استفسر عن الوحدات', contactHref(p), { variant: 'gold' })}
         ${button('راسلنا على واتساب', whatsappLink(waText), { variant: 'outline-light', iconName: 'whatsapp', external: true })}
       </div>`,
   })}
@@ -185,6 +185,7 @@ export function mallPage() {
   return {
     path: p.path,
     active: 'projects',
+    waText: p.waText,
     title: 'ميتنج بوينت مول (Meeting Point Mall) في قلب حدائق الأهرام',
     description:
       'Meeting Point Mall أول مول تجاري إداري طبي متكامل في حدائق الأهرام، أمام نادي حدائق الأهرام. أرض 3,000 م²، جراج 6,000 م²، ووحدات من 39 إلى 900 م².',
@@ -199,7 +200,7 @@ export function westenPage() {
   const p = westen;
   const a = p.advantages;
   const d = p.details;
-  const waText = 'مرحبًا، أريد معرفة المزيد عن مشروع غرب الجامعة – أكتوبر بارك.';
+  const waText = p.waText;
   const body = html`
   ${landingHero({
     image: p.cover,
@@ -260,12 +261,12 @@ export function westenPage() {
     </div>
   </section>
 
-  ${ctaBand({ title: 'اكتشف وحدتك في غرب الجامعة', text: 'اسأل فريق المبيعات عن الوحدات المتاحة بمساحات 168 و180 م².', project: p })}
   ${otherProjects(p.slug)}`;
 
   return {
     path: p.path,
     active: 'projects',
+    waText: p.waText,
     title: 'غرب الجامعة – أكتوبر بارك: وحدات سكنية في 6 أكتوبر',
     description:
       'مشروع سكني من WEST Development في غرب الجامعة – أكتوبر بارك بمدينة 6 أكتوبر، قرب وصلة دهشور. وحدات 168 م² بحديقة خاصة 115 م² و180 م² بثلاث غرف نوم، وجراج مخصص.',

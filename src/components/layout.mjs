@@ -61,7 +61,7 @@ function projectsDropdown() {
   </div>`;
 }
 
-function header(active) {
+function header(active, waText) {
   const current = (key) => (key === active ? raw(' aria-current="page"') : '');
   const desktopItems = nav.filter((n) => n.key !== 'contact');
   return html`<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
@@ -107,13 +107,13 @@ function header(active) {
       </ul>
       <div class="mobile-menu__contact">
         <a class="btn btn-dark" href="${contact.phoneHref}">${icon('phone')}<span>اتصل ${contact.phoneDisplay}</span></a>
-        <a class="btn btn-outline" href="${whatsappLink()}" target="_blank" rel="noopener">${icon('whatsapp')}<span>راسلنا على واتساب</span></a>
+        <a class="btn btn-outline" href="${whatsappLink(waText)}" target="_blank" rel="noopener">${icon('whatsapp')}<span>راسلنا على واتساب</span></a>
       </div>
     </nav>
 </div>`;
 }
 
-function footer() {
+function footer(waText) {
   const year = new Date().getFullYear();
   return html`<footer class="site-footer theme-dark" data-footer>
   <div class="container site-footer__grid">
@@ -136,7 +136,7 @@ function footer() {
       <h2>تواصل معنا</h2>
       <ul class="site-footer__contact">
         <li>${icon('phone', { size: 18 })}<a href="${contact.phoneHref}">${ltr(contact.phoneDisplay)}</a></li>
-        <li>${icon('whatsapp', { size: 18 })}<a href="${whatsappLink()}" target="_blank" rel="noopener">واتساب</a></li>
+        <li>${icon('whatsapp', { size: 18 })}<a href="${whatsappLink(waText)}" target="_blank" rel="noopener">واتساب</a></li>
         <li>${icon('mail', { size: 18 })}<a href="mailto:${contact.email}">${ltr(contact.email)}</a></li>
       </ul>
     </div>
@@ -146,12 +146,12 @@ function footer() {
     <p>تصميم وتطوير <a href="${site.credit.url}" target="_blank" rel="noopener" lang="en">${site.credit.label}</a></p>
   </div>
 </footer>
-<a class="float-wa" href="${whatsappLink()}" target="_blank" rel="noopener" data-quick-contact>
+<a class="float-wa" href="${whatsappLink(waText)}" target="_blank" rel="noopener" data-quick-contact>
   ${icon('whatsapp', { size: 30 })}<span class="sr-only">راسلنا على واتساب</span>
 </a>
 <div class="mobile-bar" data-quick-contact>
   <a class="mobile-bar__btn" href="${contact.phoneHref}">${icon('phone', { size: 18 })}<span>اتصل بنا</span></a>
-  <a class="mobile-bar__btn mobile-bar__btn--wa" href="${whatsappLink()}" target="_blank" rel="noopener">${icon('whatsapp', { size: 18 })}<span>واتساب</span></a>
+  <a class="mobile-bar__btn mobile-bar__btn--wa" href="${whatsappLink(waText)}" target="_blank" rel="noopener">${icon('whatsapp', { size: 18 })}<span>واتساب</span></a>
 </div>
 <dialog class="lightbox" aria-label="عارض الصور" data-lightbox-dialog>
   <figure class="lightbox__figure">
@@ -164,16 +164,16 @@ function footer() {
 </dialog>`;
 }
 
-export function page({ title, description, path, active, body, assetVersion, image, noindex, bodyClass = '' }) {
+export function page({ title, description, path, active, body, assetVersion, image, noindex, bodyClass = '', waText }) {
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 ${head({ title, description, path, assetVersion, image, noindex })}
 <body class="${bodyClass}">
-${header(active)}
+${header(active, waText)}
 <main id="main" tabindex="-1">
 ${body}
 </main>
-${footer()}
+${footer(waText)}
 </body>
 </html>
 `;

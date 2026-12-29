@@ -133,7 +133,7 @@ export function bigProjectCard(p, { headingTag = 'h3' } = {}) {
       ${raw(`<${headingTag} class="big-card__title">${title}</${headingTag}>`)}
       <p class="big-card__lead">${p.card.lead}</p>
       ${p.card.text ? html`<p class="big-card__text">${p.card.text}</p>` : ''}
-      <a class="btn btn-dark big-card__cta" href="${href(p.path)}"><span>${p.card.cta}</span>${icon('arrow', { size: 18 })}</a>
+      <a class="btn btn-dark big-card__cta" href="${href(p.card.anchor ? `${p.path}#${p.card.anchor}` : p.path)}"><span>${p.card.cta}</span>${icon('arrow', { size: 18 })}</a>
     </div>
   </article>`;
 }
@@ -164,7 +164,7 @@ export function contactChannels({ cls = '' } = {}) {
 }
 
 export function ctaBand({ title, text, project, primary } = {}) {
-  const waText = project ? `مرحبًا، أريد معرفة المزيد عن ${project.name}.` : undefined;
+  const waText = project ? project.waText : undefined;
   return html`<section class="cta-band theme-dark" aria-labelledby="cta-title">
     <div class="container cta-band__inner">
       <div>

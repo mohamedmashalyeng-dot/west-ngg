@@ -11,7 +11,7 @@ const pad = (n) => String(n).padStart(2, '0');
 function topicGrid() {
   return html`<ul class="topic-grid">
     ${faqTopics.map(
-      (t) => html`<li><a class="topic-card" href="${href(t.path)}">
+      (t) => html`<li><a class="topic-card" href="${href(t.path)}#q-title">
         <span class="topic-card__icon">${icon(t.icon, { size: 24 })}</span>
         <span class="topic-card__num">${pad(t.number)}</span>
         <span class="topic-card__title">${t.title}</span>

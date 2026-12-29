@@ -18,7 +18,7 @@ function hero() {
       </video>
     </div>
     <div class="container hero__inner">
-      <h1 id="hero-title" class="sr-only">West Development | نبيل غبريال جروب</h1>
+      <h1 id="hero-title" class="hero__brand-line"><span lang="en" dir="ltr">West Development</span> | إحدى شركات مجموعة نبيل غبريال</h1>
       <ul class="hero-stats">
         ${stats.map(
           (s) => html`<li>
@@ -108,7 +108,7 @@ function faqSection() {
       })}
       <ul class="topic-grid">
         ${faqTopics.map(
-          (t) => html`<li><a class="topic-card" href="${href(t.path)}">
+          (t) => html`<li><a class="topic-card" href="${href(t.path)}#q-title">
             <span class="topic-card__icon">${icon(t.icon, { size: 24 })}</span>
             <span class="topic-card__num">${String(t.number).padStart(2, '0')}</span>
             <span class="topic-card__title">${t.title}</span>

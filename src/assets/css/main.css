@@ -1124,6 +1124,13 @@ html.lightbox-open { overflow: hidden; }
 .hero__media video::-webkit-media-controls-start-playback-button,
 .hero__media video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
 
+/* One visible line that ties the WEST name to the group. Under the video on phones;
+   on wide screens it sits along the bottom, clear of the mark and the figures. */
+.hero--video .hero__brand-line { margin: 0; text-align: center; color: var(--navy-900); font-size: 15px; font-weight: 700; line-height: 1.5; letter-spacing: 0; }
+@media (min-width: 721px) and (min-aspect-ratio: 5 / 4) {
+  .hero--video .hero__brand-line { position: absolute; inset-inline: 16px; bottom: max(20px, 3vh); font-size: clamp(16px, 0.5vw + 13px, 21px); }
+}
+
 /* Home: about + founder */
 .about-home__intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 96px); align-items: center; }
 .about-home__text { max-width: 820px; }
