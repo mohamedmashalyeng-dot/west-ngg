@@ -114,7 +114,7 @@ function faqSection() {
             <span class="topic-card__num">${String(t.number).padStart(2, '0')}</span>
             <span class="topic-card__title">${t.title}</span>
             <span class="topic-card__text">${t.text}</span>
-            <span class="topic-card__more">${t.items.length} أسئلة ${icon('arrow', { size: 16 })}</span>
+            <span class="topic-card__more">الأسئلة ${icon('arrow', { size: 16 })}</span>
           </a></li>`,
         )}
       </ul>

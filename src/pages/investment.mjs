@@ -7,7 +7,6 @@ import { faqIntro, faqTopics, projectLinks } from '../content/investment.mjs';
 import { projectBySlug } from '../content/projects.mjs';
 
 const pad = (n) => String(n).padStart(2, '0');
-const total = faqTopics.reduce((n, t) => n + t.items.length, 0);
 
 function topicGrid() {
   return html`<ul class="topic-grid">
@@ -17,7 +16,7 @@ function topicGrid() {
         <span class="topic-card__num">${pad(t.number)}</span>
         <span class="topic-card__title">${t.title}</span>
         <span class="topic-card__text">${t.text}</span>
-        <span class="topic-card__more">${t.items.length} أسئلة ${icon('arrow', { size: 16 })}</span>
+        <span class="topic-card__more">الأسئلة ${icon('arrow', { size: 16 })}</span>
       </a></li>`,
     )}
   </ul>`;
@@ -43,7 +42,7 @@ export function investment() {
           <p class="eyebrow">${faqIntro.eyebrow}</p>
           <h1 id="page-title">${faqIntro.pageTitle}</h1>
           <p class="lead">${faqIntro.text}</p>
-          <p class="faq-top__count"><strong>${total}</strong> سؤالًا في <strong>${faqTopics.length}</strong> محاور. اختر المحور الذي يهمك.</p>
+          <p class="faq-top__count">اختر المحور الذي يهمك.</p>
         </div>
       </div>
       ${topicGrid()}
@@ -92,7 +91,7 @@ export function topicPage(t) {
         <h2 class="faq-page__heading">المحاور</h2>
         <nav aria-label="محاور الأسئلة">
           <ul>${faqTopics.map(
-            (o) => html`<li><a href="${href(o.path)}"${o === t ? html` aria-current="page"` : ''}><span class="faq-page__n">${pad(o.number)}</span><span>${o.title}</span></a></li>`,
+            (o) => html`<li><a href="${href(o.path)}#q-title"${o === t ? html` aria-current="page"` : ''}><span class="faq-page__n">${pad(o.number)}</span><span>${o.title}</span></a></li>`,
           )}</ul>
         </nav>
       </aside>
@@ -104,8 +103,8 @@ export function topicPage(t) {
           <ul class="examples examples--compact">${t.projects.map(projectExample)}</ul>
         </div>
         <nav class="pager" aria-label="المحور السابق والتالي">
-          ${prev ? html`<a class="pager__link" href="${href(prev.path)}"><span>المحور السابق</span><strong>${prev.title}</strong></a>` : html`<span></span>`}
-          ${next ? html`<a class="pager__link pager__link--next" href="${href(next.path)}"><span>المحور التالي</span><strong>${next.title}</strong></a>` : button('كل المحاور', routes.investment, { variant: 'outline' })}
+          ${prev ? html`<a class="pager__link" href="${href(prev.path)}#q-title"><span>المحور السابق</span><strong>${prev.title}</strong></a>` : html`<span></span>`}
+          ${next ? html`<a class="pager__link pager__link--next" href="${href(next.path)}#q-title"><span>المحور التالي</span><strong>${next.title}</strong></a>` : button('كل المحاور', routes.investment, { variant: 'outline' })}
         </nav>
         <p class="note">هذه إجابات عامة لمساعدتك على الفهم واتخاذ قرار مدروس. للتفاصيل المحدثة الخاصة بأي مشروع، تحدّث مع فريق المبيعات.</p>
       </div>

@@ -182,9 +182,36 @@
   // The loop is decoration: stop it for visitors who ask for less motion.
   function initHeroVideo() {
     var video = document.querySelector('[data-hero-video]');
-    if (!video || !reduceMotion) return;
-    video.removeAttribute('autoplay');
-    video.pause();
+    if (!video) return;
+    if (reduceMotion) {
+      video.removeAttribute('autoplay');
+      video.pause();
+      return;
+    }
+    // Play without a tap. Some phones (low-power mode, in-app browsers) refuse autoplay
+    // until the page is touched, so try again on the first touch or scroll.
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute('playsinline', '');
+    video.controls = false;
+    var events = ['touchstart', 'pointerdown', 'click', 'scroll', 'keydown'];
+    function stopWaiting() {
+      events.forEach(function (e) { window.removeEventListener(e, kick, true); });
+    }
+    function attempt() {
+      var p = video.play();
+      if (p && typeof p.then === 'function') {
+        p.then(stopWaiting, function () {});
+      }
+    }
+    function kick() { if (video.paused) attempt(); else stopWaiting(); }
+    events.forEach(function (e) { window.addEventListener(e, kick, { capture: true, passive: true }); });
+    video.addEventListener('pause', function () {
+      if (!document.hidden && !video.ended) setTimeout(function () { if (video.paused) attempt(); }, 200);
+    });
+    if (video.readyState >= 2) attempt();
+    else video.addEventListener('canplay', attempt, { once: true });
+    attempt();
   }
 
   /* ---------- Gentle reveal on scroll ---------- */
